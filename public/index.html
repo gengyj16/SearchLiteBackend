@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SearchLite Companion Backend</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --fg: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --code-bg: #eef2f6;
+      --note-bg: #f0f6fc;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #58a6ff;
+        --code-bg: #21262d;
+        --note-bg: #16202e;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+    }
+    .card {
+      max-width: 640px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+    }
+    h1 { font-size: 22px; margin: 0 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+    .note {
+      background: var(--note-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--fg);
+      margin-bottom: 16px;
+    }
+    ul { list-style: none; padding: 0; margin: 16px 0; }
+    li {
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      font-size: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>SearchLite Companion Backend</h1>
+    <p>面向 Android 客户端「搜索 Lite」的轻量开源配套后端服务，支持自托管 Go + SQLite 与 Netlify Serverless Functions，采用 100% HTTPS 开放气象数据（Open-Meteo 天气 + 空气质量，MET Norway 自动回退）。</p>
+    <div class="note">
+      请在客户端「自定义后端地址」中填入当前站点根地址（不含末尾斜杠）。若服务端配置了 <code>SERVER_PASSWORD</code>，请在客户端一并填写访问密码（通过 <code>X-Server-Password</code> 或 <code>Authorization: Bearer</code> 请求头校验，以下直接链接将返回 <code>401</code>）。
+    </div>
+    <ul>
+      <li><span>健康检查</span><a href="/healthz"><code>GET /healthz</code></a></li>
+      <li><span>搜索引擎联想</span><a href="/api/v1/search-providers?key=%E7%9F%A5%E4%B9%8E"><code>GET /api/v1/search-providers?key=知乎</code></a></li>
+      <li><span>城市查询</span><a href="/api/v1/cities?key=%E5%8C%97%E4%BA%AC"><code>GET /api/v1/cities?key=北京</code></a></li>
+      <li><span>天气查询</span><a href="/api/v1/weather?key=%E5%8C%97%E4%BA%AC"><code>GET /api/v1/weather?key=北京</code></a></li>
+      <li><span>提交自定义搜索引擎</span><a href="/submit"><code>GET /submit</code></a></li>
+    </ul>
+  </main>
+</body>
+</html>

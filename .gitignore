@@ -1,0 +1,30 @@
+# Binaries
+/searchlite-backend
+/server
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+
+# Test output & coverage
+*.test
+*.out
+coverage.html
+
+# Runtime data & local env
+/data/
+*.db
+*.db-shm
+*.db-wal
+.env
+
+# OS & Editor
+.DS_Store
+.idea/
+.vscode/
+
+# Node & Netlify
+node_modules/
+.netlify/
+

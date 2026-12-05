@@ -1,0 +1,3832 @@
+[
+  {
+    "id": "101010100",
+    "name": "北京",
+    "province": "北京",
+    "pinyin": "beijing",
+    "initials": "bj",
+    "lat": 39.9042,
+    "lon": 116.4074,
+    "aliases": "peking"
+  },
+  {
+    "id": "101010200",
+    "name": "海淀",
+    "province": "北京",
+    "pinyin": "haidian",
+    "initials": "hd",
+    "lat": 39.9599,
+    "lon": 116.2981
+  },
+  {
+    "id": "101010300",
+    "name": "朝阳",
+    "province": "北京",
+    "pinyin": "chaoyang",
+    "initials": "cy",
+    "lat": 39.9219,
+    "lon": 116.4436
+  },
+  {
+    "id": "101010400",
+    "name": "顺义",
+    "province": "北京",
+    "pinyin": "shunyi",
+    "initials": "sy",
+    "lat": 40.1301,
+    "lon": 116.6546
+  },
+  {
+    "id": "101010500",
+    "name": "怀柔",
+    "province": "北京",
+    "pinyin": "huairou",
+    "initials": "hr",
+    "lat": 40.316,
+    "lon": 116.6317
+  },
+  {
+    "id": "101010600",
+    "name": "通州",
+    "province": "北京",
+    "pinyin": "tongzhou",
+    "initials": "tz",
+    "lat": 39.9022,
+    "lon": 116.6564
+  },
+  {
+    "id": "101010700",
+    "name": "昌平",
+    "province": "北京",
+    "pinyin": "changping",
+    "initials": "cp",
+    "lat": 40.2207,
+    "lon": 116.2312
+  },
+  {
+    "id": "101010800",
+    "name": "延庆",
+    "province": "北京",
+    "pinyin": "yanqing",
+    "initials": "yq",
+    "lat": 40.4567,
+    "lon": 115.9749
+  },
+  {
+    "id": "101010900",
+    "name": "丰台",
+    "province": "北京",
+    "pinyin": "fengtai",
+    "initials": "ft",
+    "lat": 39.8585,
+    "lon": 116.2869
+  },
+  {
+    "id": "101011000",
+    "name": "石景山",
+    "province": "北京",
+    "pinyin": "shijingshan",
+    "initials": "sjs",
+    "lat": 39.9056,
+    "lon": 116.2229
+  },
+  {
+    "id": "101011100",
+    "name": "大兴",
+    "province": "北京",
+    "pinyin": "daxing",
+    "initials": "dx",
+    "lat": 39.7269,
+    "lon": 116.3414
+  },
+  {
+    "id": "101011200",
+    "name": "房山",
+    "province": "北京",
+    "pinyin": "fangshan",
+    "initials": "fs",
+    "lat": 39.7478,
+    "lon": 116.1433
+  },
+  {
+    "id": "101011300",
+    "name": "密云",
+    "province": "北京",
+    "pinyin": "miyun",
+    "initials": "my",
+    "lat": 40.3768,
+    "lon": 116.843
+  },
+  {
+    "id": "101011400",
+    "name": "门头沟",
+    "province": "北京",
+    "pinyin": "mentougou",
+    "initials": "mtg",
+    "lat": 39.9404,
+    "lon": 116.1014
+  },
+  {
+    "id": "101011500",
+    "name": "平谷",
+    "province": "北京",
+    "pinyin": "pinggu",
+    "initials": "pg",
+    "lat": 40.1406,
+    "lon": 117.1213
+  },
+  {
+    "id": "101020100",
+    "name": "上海",
+    "province": "上海",
+    "pinyin": "shanghai",
+    "initials": "sh",
+    "lat": 31.2304,
+    "lon": 121.4737
+  },
+  {
+    "id": "101020200",
+    "name": "闵行",
+    "province": "上海",
+    "pinyin": "minhang",
+    "initials": "mh",
+    "lat": 31.1128,
+    "lon": 121.3817
+  },
+  {
+    "id": "101020300",
+    "name": "宝山",
+    "province": "上海",
+    "pinyin": "baoshan",
+    "initials": "bs",
+    "lat": 31.4045,
+    "lon": 121.4896
+  },
+  {
+    "id": "101020500",
+    "name": "嘉定",
+    "province": "上海",
+    "pinyin": "jiading",
+    "initials": "jd",
+    "lat": 31.3747,
+    "lon": 121.2655
+  },
+  {
+    "id": "101020600",
+    "name": "浦东",
+    "province": "上海",
+    "pinyin": "pudong",
+    "initials": "pd",
+    "lat": 31.2215,
+    "lon": 121.5444
+  },
+  {
+    "id": "101020700",
+    "name": "金山",
+    "province": "上海",
+    "pinyin": "jinshan",
+    "initials": "js",
+    "lat": 30.7417,
+    "lon": 121.3419
+  },
+  {
+    "id": "101020800",
+    "name": "青浦",
+    "province": "上海",
+    "pinyin": "qingpu",
+    "initials": "qp",
+    "lat": 31.1497,
+    "lon": 121.1242
+  },
+  {
+    "id": "101020900",
+    "name": "松江",
+    "province": "上海",
+    "pinyin": "songjiang",
+    "initials": "sj",
+    "lat": 31.0322,
+    "lon": 121.2277
+  },
+  {
+    "id": "101021000",
+    "name": "奉贤",
+    "province": "上海",
+    "pinyin": "fengxian",
+    "initials": "fx",
+    "lat": 30.9179,
+    "lon": 121.4741
+  },
+  {
+    "id": "101021100",
+    "name": "崇明",
+    "province": "上海",
+    "pinyin": "chongming",
+    "initials": "cm",
+    "lat": 31.6229,
+    "lon": 121.3975
+  },
+  {
+    "id": "101021200",
+    "name": "徐汇",
+    "province": "上海",
+    "pinyin": "xuhui",
+    "initials": "xh",
+    "lat": 31.1885,
+    "lon": 121.4365
+  },
+  {
+    "id": "101030100",
+    "name": "天津",
+    "province": "天津",
+    "pinyin": "tianjin",
+    "initials": "tj",
+    "lat": 39.0842,
+    "lon": 117.201
+  },
+  {
+    "id": "101030200",
+    "name": "武清",
+    "province": "天津",
+    "pinyin": "wuqing",
+    "initials": "wq",
+    "lat": 39.3842,
+    "lon": 117.0444
+  },
+  {
+    "id": "101030300",
+    "name": "宝坻",
+    "province": "天津",
+    "pinyin": "baodi",
+    "initials": "bd",
+    "lat": 39.7172,
+    "lon": 117.3103
+  },
+  {
+    "id": "101030400",
+    "name": "东丽",
+    "province": "天津",
+    "pinyin": "dongli",
+    "initials": "dl",
+    "lat": 39.0865,
+    "lon": 117.3143
+  },
+  {
+    "id": "101030500",
+    "name": "西青",
+    "province": "天津",
+    "pinyin": "xiqing",
+    "initials": "xq",
+    "lat": 39.1411,
+    "lon": 117.0088
+  },
+  {
+    "id": "101030600",
+    "name": "北辰",
+    "province": "天津",
+    "pinyin": "beichen",
+    "initials": "bc",
+    "lat": 39.2248,
+    "lon": 117.1355
+  },
+  {
+    "id": "101030700",
+    "name": "宁河",
+    "province": "天津",
+    "pinyin": "ninghe",
+    "initials": "nh",
+    "lat": 39.3304,
+    "lon": 117.8266
+  },
+  {
+    "id": "101030900",
+    "name": "静海",
+    "province": "天津",
+    "pinyin": "jinghai",
+    "initials": "jh",
+    "lat": 38.9473,
+    "lon": 116.9742
+  },
+  {
+    "id": "101031000",
+    "name": "津南",
+    "province": "天津",
+    "pinyin": "jinnan",
+    "initials": "jn",
+    "lat": 38.9912,
+    "lon": 117.3853
+  },
+  {
+    "id": "101031100",
+    "name": "滨海新区",
+    "province": "天津",
+    "pinyin": "binhaixinqu",
+    "initials": "bhxq",
+    "lat": 39.0033,
+    "lon": 117.7109
+  },
+  {
+    "id": "101031400",
+    "name": "蓟州",
+    "province": "天津",
+    "pinyin": "jizhou",
+    "initials": "jz",
+    "lat": 40.0457,
+    "lon": 117.4079
+  },
+  {
+    "id": "101040100",
+    "name": "重庆",
+    "province": "重庆",
+    "pinyin": "chongqing",
+    "initials": "cq",
+    "lat": 29.563,
+    "lon": 106.5516
+  },
+  {
+    "id": "101040200",
+    "name": "永川",
+    "province": "重庆",
+    "pinyin": "yongchuan",
+    "initials": "yc",
+    "lat": 29.3563,
+    "lon": 105.927
+  },
+  {
+    "id": "101040300",
+    "name": "合川",
+    "province": "重庆",
+    "pinyin": "hechuan",
+    "initials": "hc",
+    "lat": 29.9721,
+    "lon": 106.2763
+  },
+  {
+    "id": "101040400",
+    "name": "南川",
+    "province": "重庆",
+    "pinyin": "nanchuan",
+    "initials": "nc",
+    "lat": 29.1578,
+    "lon": 107.0992
+  },
+  {
+    "id": "101040500",
+    "name": "江津",
+    "province": "重庆",
+    "pinyin": "jiangjin",
+    "initials": "jj",
+    "lat": 29.2901,
+    "lon": 106.2591
+  },
+  {
+    "id": "101040700",
+    "name": "渝北",
+    "province": "重庆",
+    "pinyin": "yubei",
+    "initials": "yb",
+    "lat": 29.7181,
+    "lon": 106.6312
+  },
+  {
+    "id": "101040800",
+    "name": "北碚",
+    "province": "重庆",
+    "pinyin": "beibei",
+    "initials": "bb",
+    "lat": 29.8051,
+    "lon": 106.3961
+  },
+  {
+    "id": "101040900",
+    "name": "巴南",
+    "province": "重庆",
+    "pinyin": "banan",
+    "initials": "bn",
+    "lat": 29.4024,
+    "lon": 106.5403
+  },
+  {
+    "id": "101041000",
+    "name": "长寿",
+    "province": "重庆",
+    "pinyin": "changshou",
+    "initials": "cs",
+    "lat": 29.8579,
+    "lon": 107.081
+  },
+  {
+    "id": "101041100",
+    "name": "黔江",
+    "province": "重庆",
+    "pinyin": "qianjiang",
+    "initials": "qj",
+    "lat": 29.5335,
+    "lon": 108.7707
+  },
+  {
+    "id": "101041300",
+    "name": "万州",
+    "province": "重庆",
+    "pinyin": "wanzhou",
+    "initials": "wz",
+    "lat": 30.8078,
+    "lon": 108.4087
+  },
+  {
+    "id": "101041400",
+    "name": "涪陵",
+    "province": "重庆",
+    "pinyin": "fuling",
+    "initials": "fl",
+    "lat": 29.7031,
+    "lon": 107.3901
+  },
+  {
+    "id": "101043700",
+    "name": "沙坪坝",
+    "province": "重庆",
+    "pinyin": "shapingba",
+    "initials": "spb",
+    "lat": 29.5411,
+    "lon": 106.4575
+  },
+  {
+    "id": "101050101",
+    "name": "哈尔滨",
+    "province": "黑龙江",
+    "pinyin": "haerbin",
+    "initials": "heb",
+    "lat": 45.8038,
+    "lon": 126.5349
+  },
+  {
+    "id": "101050201",
+    "name": "齐齐哈尔",
+    "province": "黑龙江",
+    "pinyin": "qiqihaer",
+    "initials": "qqhe",
+    "lat": 47.3543,
+    "lon": 123.9182
+  },
+  {
+    "id": "101050301",
+    "name": "牡丹江",
+    "province": "黑龙江",
+    "pinyin": "mudanjiang",
+    "initials": "mdj",
+    "lat": 44.5517,
+    "lon": 129.6332
+  },
+  {
+    "id": "101050401",
+    "name": "佳木斯",
+    "province": "黑龙江",
+    "pinyin": "jiamusi",
+    "initials": "jms",
+    "lat": 46.7999,
+    "lon": 130.3189
+  },
+  {
+    "id": "101050501",
+    "name": "绥化",
+    "province": "黑龙江",
+    "pinyin": "suihua",
+    "initials": "sh",
+    "lat": 46.6538,
+    "lon": 126.9688
+  },
+  {
+    "id": "101050601",
+    "name": "黑河",
+    "province": "黑龙江",
+    "pinyin": "heihe",
+    "initials": "hh",
+    "lat": 50.2452,
+    "lon": 127.5285
+  },
+  {
+    "id": "101050701",
+    "name": "大兴安岭",
+    "province": "黑龙江",
+    "pinyin": "daxinganling",
+    "initials": "dxal",
+    "lat": 50.4193,
+    "lon": 124.118
+  },
+  {
+    "id": "101050801",
+    "name": "伊春",
+    "province": "黑龙江",
+    "pinyin": "yichun",
+    "initials": "yc",
+    "lat": 47.7275,
+    "lon": 128.8407
+  },
+  {
+    "id": "101050901",
+    "name": "大庆",
+    "province": "黑龙江",
+    "pinyin": "daqing",
+    "initials": "dq",
+    "lat": 46.5893,
+    "lon": 125.1045
+  },
+  {
+    "id": "101051002",
+    "name": "七台河",
+    "province": "黑龙江",
+    "pinyin": "qitaihe",
+    "initials": "qth",
+    "lat": 45.7719,
+    "lon": 131.0031
+  },
+  {
+    "id": "101051101",
+    "name": "鸡西",
+    "province": "黑龙江",
+    "pinyin": "jixi",
+    "initials": "jx",
+    "lat": 45.2951,
+    "lon": 130.9693
+  },
+  {
+    "id": "101051201",
+    "name": "鹤岗",
+    "province": "黑龙江",
+    "pinyin": "hegang",
+    "initials": "hg",
+    "lat": 47.3499,
+    "lon": 130.2979
+  },
+  {
+    "id": "101051301",
+    "name": "双鸭山",
+    "province": "黑龙江",
+    "pinyin": "shuangyashan",
+    "initials": "sys",
+    "lat": 46.6469,
+    "lon": 131.1591
+  },
+  {
+    "id": "101060101",
+    "name": "长春",
+    "province": "吉林",
+    "pinyin": "changchun",
+    "initials": "cc",
+    "lat": 43.8171,
+    "lon": 125.3235
+  },
+  {
+    "id": "101060201",
+    "name": "吉林",
+    "province": "吉林",
+    "pinyin": "jilin",
+    "initials": "jl",
+    "lat": 43.8379,
+    "lon": 126.5496
+  },
+  {
+    "id": "101060301",
+    "name": "延吉",
+    "province": "吉林",
+    "pinyin": "yanji",
+    "initials": "yj",
+    "lat": 42.8913,
+    "lon": 129.5089,
+    "aliases": "延边 yanbian yb"
+  },
+  {
+    "id": "101060401",
+    "name": "四平",
+    "province": "吉林",
+    "pinyin": "siping",
+    "initials": "sp",
+    "lat": 43.1664,
+    "lon": 124.3504
+  },
+  {
+    "id": "101060501",
+    "name": "通化",
+    "province": "吉林",
+    "pinyin": "tonghua",
+    "initials": "th",
+    "lat": 41.7284,
+    "lon": 125.9397
+  },
+  {
+    "id": "101060601",
+    "name": "白城",
+    "province": "吉林",
+    "pinyin": "baicheng",
+    "initials": "bc",
+    "lat": 45.6196,
+    "lon": 122.839
+  },
+  {
+    "id": "101060701",
+    "name": "辽源",
+    "province": "吉林",
+    "pinyin": "liaoyuan",
+    "initials": "ly",
+    "lat": 42.8879,
+    "lon": 125.1435
+  },
+  {
+    "id": "101060801",
+    "name": "松原",
+    "province": "吉林",
+    "pinyin": "songyuan",
+    "initials": "sy",
+    "lat": 45.1418,
+    "lon": 124.8251
+  },
+  {
+    "id": "101060901",
+    "name": "白山",
+    "province": "吉林",
+    "pinyin": "baishan",
+    "initials": "bs",
+    "lat": 41.9399,
+    "lon": 126.4236
+  },
+  {
+    "id": "101070101",
+    "name": "沈阳",
+    "province": "辽宁",
+    "pinyin": "shenyang",
+    "initials": "sy",
+    "lat": 41.8057,
+    "lon": 123.4315
+  },
+  {
+    "id": "101070201",
+    "name": "大连",
+    "province": "辽宁",
+    "pinyin": "dalian",
+    "initials": "dl",
+    "lat": 38.914,
+    "lon": 121.6147
+  },
+  {
+    "id": "101070301",
+    "name": "鞍山",
+    "province": "辽宁",
+    "pinyin": "anshan",
+    "initials": "as",
+    "lat": 41.1085,
+    "lon": 122.9946
+  },
+  {
+    "id": "101070401",
+    "name": "抚顺",
+    "province": "辽宁",
+    "pinyin": "fushun",
+    "initials": "fs",
+    "lat": 41.8809,
+    "lon": 123.9572
+  },
+  {
+    "id": "101070501",
+    "name": "本溪",
+    "province": "辽宁",
+    "pinyin": "benxi",
+    "initials": "bx",
+    "lat": 41.2942,
+    "lon": 123.7665
+  },
+  {
+    "id": "101070601",
+    "name": "丹东",
+    "province": "辽宁",
+    "pinyin": "dandong",
+    "initials": "dd",
+    "lat": 40.0005,
+    "lon": 124.3544
+  },
+  {
+    "id": "101070701",
+    "name": "锦州",
+    "province": "辽宁",
+    "pinyin": "jinzhou",
+    "initials": "jz",
+    "lat": 41.1074,
+    "lon": 121.127
+  },
+  {
+    "id": "101070801",
+    "name": "营口",
+    "province": "辽宁",
+    "pinyin": "yingkou",
+    "initials": "yk",
+    "lat": 40.667,
+    "lon": 122.2354
+  },
+  {
+    "id": "101070901",
+    "name": "阜新",
+    "province": "辽宁",
+    "pinyin": "fuxin",
+    "initials": "fx",
+    "lat": 42.0216,
+    "lon": 121.6703
+  },
+  {
+    "id": "101071001",
+    "name": "辽阳",
+    "province": "辽宁",
+    "pinyin": "liaoyang",
+    "initials": "ly",
+    "lat": 41.2673,
+    "lon": 123.2369
+  },
+  {
+    "id": "101071101",
+    "name": "铁岭",
+    "province": "辽宁",
+    "pinyin": "tieling",
+    "initials": "tl",
+    "lat": 42.223,
+    "lon": 123.7262
+  },
+  {
+    "id": "101071201",
+    "name": "朝阳",
+    "province": "辽宁",
+    "pinyin": "chaoyang",
+    "initials": "cy",
+    "lat": 41.5737,
+    "lon": 120.4504
+  },
+  {
+    "id": "101071301",
+    "name": "盘锦",
+    "province": "辽宁",
+    "pinyin": "panjin",
+    "initials": "pj",
+    "lat": 41.1199,
+    "lon": 122.0707
+  },
+  {
+    "id": "101071401",
+    "name": "葫芦岛",
+    "province": "辽宁",
+    "pinyin": "huludao",
+    "initials": "hld",
+    "lat": 40.711,
+    "lon": 120.8369
+  },
+  {
+    "id": "101080101",
+    "name": "呼和浩特",
+    "province": "内蒙古",
+    "pinyin": "huhehaote",
+    "initials": "hhht",
+    "lat": 40.8426,
+    "lon": 111.7492
+  },
+  {
+    "id": "101080201",
+    "name": "包头",
+    "province": "内蒙古",
+    "pinyin": "baotou",
+    "initials": "bt",
+    "lat": 40.6574,
+    "lon": 109.8404
+  },
+  {
+    "id": "101080301",
+    "name": "乌海",
+    "province": "内蒙古",
+    "pinyin": "wuhai",
+    "initials": "wh",
+    "lat": 39.655,
+    "lon": 106.7942
+  },
+  {
+    "id": "101080401",
+    "name": "乌兰察布",
+    "province": "内蒙古",
+    "pinyin": "wulanchabu",
+    "initials": "wlcb",
+    "lat": 40.9948,
+    "lon": 113.1326
+  },
+  {
+    "id": "101080501",
+    "name": "通辽",
+    "province": "内蒙古",
+    "pinyin": "tongliao",
+    "initials": "tl",
+    "lat": 43.6525,
+    "lon": 122.2435
+  },
+  {
+    "id": "101080601",
+    "name": "赤峰",
+    "province": "内蒙古",
+    "pinyin": "chifeng",
+    "initials": "cf",
+    "lat": 42.2578,
+    "lon": 118.8869
+  },
+  {
+    "id": "101080701",
+    "name": "鄂尔多斯",
+    "province": "内蒙古",
+    "pinyin": "eerduosi",
+    "initials": "eeds",
+    "lat": 39.6083,
+    "lon": 109.7813
+  },
+  {
+    "id": "101080801",
+    "name": "巴彦淖尔",
+    "province": "内蒙古",
+    "pinyin": "bayannaoer",
+    "initials": "byne",
+    "lat": 40.7432,
+    "lon": 107.3877
+  },
+  {
+    "id": "101080901",
+    "name": "锡林浩特",
+    "province": "内蒙古",
+    "pinyin": "xilinhaote",
+    "initials": "xlht",
+    "lat": 43.9335,
+    "lon": 116.0482,
+    "aliases": "锡林郭勒 xilinguole xlgl"
+  },
+  {
+    "id": "101081001",
+    "name": "呼伦贝尔",
+    "province": "内蒙古",
+    "pinyin": "hulunbeier",
+    "initials": "hlbe",
+    "lat": 49.2116,
+    "lon": 119.7657,
+    "aliases": "海拉尔 hailaer hle"
+  },
+  {
+    "id": "101081101",
+    "name": "乌兰浩特",
+    "province": "内蒙古",
+    "pinyin": "wulanhaote",
+    "initials": "wlht",
+    "lat": 46.0776,
+    "lon": 122.0977,
+    "aliases": "兴安盟 xinganmeng xam"
+  },
+  {
+    "id": "101081201",
+    "name": "阿拉善",
+    "province": "内蒙古",
+    "pinyin": "alashan",
+    "initials": "als",
+    "lat": 38.8519,
+    "lon": 105.7289
+  },
+  {
+    "id": "101090101",
+    "name": "石家庄",
+    "province": "河北",
+    "pinyin": "shijiazhuang",
+    "initials": "sjz",
+    "lat": 38.0428,
+    "lon": 114.5149
+  },
+  {
+    "id": "101090201",
+    "name": "保定",
+    "province": "河北",
+    "pinyin": "baoding",
+    "initials": "bd",
+    "lat": 38.874,
+    "lon": 115.4646
+  },
+  {
+    "id": "101090301",
+    "name": "张家口",
+    "province": "河北",
+    "pinyin": "zhangjiakou",
+    "initials": "zjk",
+    "lat": 40.7675,
+    "lon": 114.8863
+  },
+  {
+    "id": "101090402",
+    "name": "承德",
+    "province": "河北",
+    "pinyin": "chengde",
+    "initials": "cd",
+    "lat": 40.9515,
+    "lon": 117.9634
+  },
+  {
+    "id": "101090501",
+    "name": "唐山",
+    "province": "河北",
+    "pinyin": "tangshan",
+    "initials": "ts",
+    "lat": 39.6309,
+    "lon": 118.1802
+  },
+  {
+    "id": "101090601",
+    "name": "廊坊",
+    "province": "河北",
+    "pinyin": "langfang",
+    "initials": "lf",
+    "lat": 39.538,
+    "lon": 116.6838
+  },
+  {
+    "id": "101090701",
+    "name": "沧州",
+    "province": "河北",
+    "pinyin": "cangzhou",
+    "initials": "cz",
+    "lat": 38.3045,
+    "lon": 116.8388
+  },
+  {
+    "id": "101090801",
+    "name": "衡水",
+    "province": "河北",
+    "pinyin": "hengshui",
+    "initials": "hs",
+    "lat": 37.7389,
+    "lon": 115.6702
+  },
+  {
+    "id": "101090901",
+    "name": "邢台",
+    "province": "河北",
+    "pinyin": "xingtai",
+    "initials": "xt",
+    "lat": 37.0706,
+    "lon": 114.5048
+  },
+  {
+    "id": "101091001",
+    "name": "邯郸",
+    "province": "河北",
+    "pinyin": "handan",
+    "initials": "hd",
+    "lat": 36.6256,
+    "lon": 114.539
+  },
+  {
+    "id": "101091101",
+    "name": "秦皇岛",
+    "province": "河北",
+    "pinyin": "qinhuangdao",
+    "initials": "qhd",
+    "lat": 39.9354,
+    "lon": 119.5996
+  },
+  {
+    "id": "101100101",
+    "name": "太原",
+    "province": "山西",
+    "pinyin": "taiyuan",
+    "initials": "ty",
+    "lat": 37.8706,
+    "lon": 112.5489
+  },
+  {
+    "id": "101100201",
+    "name": "大同",
+    "province": "山西",
+    "pinyin": "datong",
+    "initials": "dt",
+    "lat": 40.0768,
+    "lon": 113.3001
+  },
+  {
+    "id": "101100301",
+    "name": "阳泉",
+    "province": "山西",
+    "pinyin": "yangquan",
+    "initials": "yq",
+    "lat": 37.8567,
+    "lon": 113.5805
+  },
+  {
+    "id": "101100401",
+    "name": "晋中",
+    "province": "山西",
+    "pinyin": "jinzhong",
+    "initials": "jz",
+    "lat": 37.687,
+    "lon": 112.7527
+  },
+  {
+    "id": "101100501",
+    "name": "长治",
+    "province": "山西",
+    "pinyin": "changzhi",
+    "initials": "cz",
+    "lat": 36.1954,
+    "lon": 113.1163
+  },
+  {
+    "id": "101100601",
+    "name": "晋城",
+    "province": "山西",
+    "pinyin": "jincheng",
+    "initials": "jc",
+    "lat": 35.4907,
+    "lon": 112.8513
+  },
+  {
+    "id": "101100701",
+    "name": "临汾",
+    "province": "山西",
+    "pinyin": "linfen",
+    "initials": "lf",
+    "lat": 36.088,
+    "lon": 111.519
+  },
+  {
+    "id": "101100801",
+    "name": "运城",
+    "province": "山西",
+    "pinyin": "yuncheng",
+    "initials": "yc",
+    "lat": 35.0264,
+    "lon": 111.007
+  },
+  {
+    "id": "101100901",
+    "name": "朔州",
+    "province": "山西",
+    "pinyin": "shuozhou",
+    "initials": "sz",
+    "lat": 39.3316,
+    "lon": 112.4328
+  },
+  {
+    "id": "101101001",
+    "name": "忻州",
+    "province": "山西",
+    "pinyin": "xinzhou",
+    "initials": "xz",
+    "lat": 38.4167,
+    "lon": 112.7342
+  },
+  {
+    "id": "101101101",
+    "name": "吕梁",
+    "province": "山西",
+    "pinyin": "lvliang",
+    "initials": "ll",
+    "lat": 37.5193,
+    "lon": 111.1443
+  },
+  {
+    "id": "101110101",
+    "name": "西安",
+    "province": "陕西",
+    "pinyin": "xian",
+    "initials": "xa",
+    "lat": 34.3416,
+    "lon": 108.9398
+  },
+  {
+    "id": "101110200",
+    "name": "咸阳",
+    "province": "陕西",
+    "pinyin": "xianyang",
+    "initials": "xy",
+    "lat": 34.3296,
+    "lon": 108.709
+  },
+  {
+    "id": "101110300",
+    "name": "延安",
+    "province": "陕西",
+    "pinyin": "yanan",
+    "initials": "ya",
+    "lat": 36.5854,
+    "lon": 109.4896
+  },
+  {
+    "id": "101110401",
+    "name": "榆林",
+    "province": "陕西",
+    "pinyin": "yulin",
+    "initials": "yl",
+    "lat": 38.2853,
+    "lon": 109.7346
+  },
+  {
+    "id": "101110501",
+    "name": "渭南",
+    "province": "陕西",
+    "pinyin": "weinan",
+    "initials": "wn",
+    "lat": 34.4999,
+    "lon": 109.5098
+  },
+  {
+    "id": "101110601",
+    "name": "商洛",
+    "province": "陕西",
+    "pinyin": "shangluo",
+    "initials": "sl",
+    "lat": 33.8704,
+    "lon": 109.9404
+  },
+  {
+    "id": "101110701",
+    "name": "安康",
+    "province": "陕西",
+    "pinyin": "ankang",
+    "initials": "ak",
+    "lat": 32.6848,
+    "lon": 109.0293
+  },
+  {
+    "id": "101110801",
+    "name": "汉中",
+    "province": "陕西",
+    "pinyin": "hanzhong",
+    "initials": "hz",
+    "lat": 33.0675,
+    "lon": 107.0233
+  },
+  {
+    "id": "101110901",
+    "name": "宝鸡",
+    "province": "陕西",
+    "pinyin": "baoji",
+    "initials": "bj",
+    "lat": 34.362,
+    "lon": 107.2375
+  },
+  {
+    "id": "101111001",
+    "name": "铜川",
+    "province": "陕西",
+    "pinyin": "tongchuan",
+    "initials": "tc",
+    "lat": 34.8967,
+    "lon": 108.9451
+  },
+  {
+    "id": "101111101",
+    "name": "杨凌",
+    "province": "陕西",
+    "pinyin": "yangling",
+    "initials": "yl",
+    "lat": 34.2722,
+    "lon": 108.0846
+  },
+  {
+    "id": "101120101",
+    "name": "济南",
+    "province": "山东",
+    "pinyin": "jinan",
+    "initials": "jn",
+    "lat": 36.6512,
+    "lon": 117.1201
+  },
+  {
+    "id": "101120201",
+    "name": "青岛",
+    "province": "山东",
+    "pinyin": "qingdao",
+    "initials": "qd",
+    "lat": 36.0671,
+    "lon": 120.3826
+  },
+  {
+    "id": "101120301",
+    "name": "淄博",
+    "province": "山东",
+    "pinyin": "zibo",
+    "initials": "zb",
+    "lat": 36.8135,
+    "lon": 118.055
+  },
+  {
+    "id": "101120401",
+    "name": "德州",
+    "province": "山东",
+    "pinyin": "dezhou",
+    "initials": "dz",
+    "lat": 37.4341,
+    "lon": 116.3575
+  },
+  {
+    "id": "101120501",
+    "name": "烟台",
+    "province": "山东",
+    "pinyin": "yantai",
+    "initials": "yt",
+    "lat": 37.4638,
+    "lon": 121.4479
+  },
+  {
+    "id": "101120601",
+    "name": "潍坊",
+    "province": "山东",
+    "pinyin": "weifang",
+    "initials": "wf",
+    "lat": 36.7067,
+    "lon": 119.1618
+  },
+  {
+    "id": "101120701",
+    "name": "济宁",
+    "province": "山东",
+    "pinyin": "jining",
+    "initials": "jn",
+    "lat": 35.4149,
+    "lon": 116.5871
+  },
+  {
+    "id": "101120801",
+    "name": "泰安",
+    "province": "山东",
+    "pinyin": "taian",
+    "initials": "ta",
+    "lat": 36.2003,
+    "lon": 117.0876
+  },
+  {
+    "id": "101120901",
+    "name": "临沂",
+    "province": "山东",
+    "pinyin": "linyi",
+    "initials": "ly",
+    "lat": 35.1047,
+    "lon": 118.3564
+  },
+  {
+    "id": "101121001",
+    "name": "菏泽",
+    "province": "山东",
+    "pinyin": "heze",
+    "initials": "hz",
+    "lat": 35.2338,
+    "lon": 115.4807
+  },
+  {
+    "id": "101121101",
+    "name": "滨州",
+    "province": "山东",
+    "pinyin": "binzhou",
+    "initials": "bz",
+    "lat": 37.382,
+    "lon": 117.9707
+  },
+  {
+    "id": "101121201",
+    "name": "东营",
+    "province": "山东",
+    "pinyin": "dongying",
+    "initials": "dy",
+    "lat": 37.4348,
+    "lon": 118.6747
+  },
+  {
+    "id": "101121301",
+    "name": "威海",
+    "province": "山东",
+    "pinyin": "weihai",
+    "initials": "wh",
+    "lat": 37.5131,
+    "lon": 122.1204
+  },
+  {
+    "id": "101121401",
+    "name": "枣庄",
+    "province": "山东",
+    "pinyin": "zaozhuang",
+    "initials": "zz",
+    "lat": 34.8105,
+    "lon": 117.3237
+  },
+  {
+    "id": "101121501",
+    "name": "日照",
+    "province": "山东",
+    "pinyin": "rizhao",
+    "initials": "rz",
+    "lat": 35.4164,
+    "lon": 119.5269
+  },
+  {
+    "id": "101121601",
+    "name": "莱芜",
+    "province": "山东",
+    "pinyin": "laiwu",
+    "initials": "lw",
+    "lat": 36.2137,
+    "lon": 117.6767
+  },
+  {
+    "id": "101121701",
+    "name": "聊城",
+    "province": "山东",
+    "pinyin": "liaocheng",
+    "initials": "lc",
+    "lat": 36.4567,
+    "lon": 115.9854
+  },
+  {
+    "id": "101130101",
+    "name": "乌鲁木齐",
+    "province": "新疆",
+    "pinyin": "wulumuqi",
+    "initials": "wlmq",
+    "lat": 43.8256,
+    "lon": 87.6168
+  },
+  {
+    "id": "101130201",
+    "name": "克拉玛依",
+    "province": "新疆",
+    "pinyin": "kelamayi",
+    "initials": "klmy",
+    "lat": 45.5799,
+    "lon": 84.8892
+  },
+  {
+    "id": "101130301",
+    "name": "石河子",
+    "province": "新疆",
+    "pinyin": "shihezi",
+    "initials": "shz",
+    "lat": 44.3059,
+    "lon": 86.0804
+  },
+  {
+    "id": "101130401",
+    "name": "昌吉",
+    "province": "新疆",
+    "pinyin": "changji",
+    "initials": "cj",
+    "lat": 44.0112,
+    "lon": 87.3082
+  },
+  {
+    "id": "101130501",
+    "name": "吐鲁番",
+    "province": "新疆",
+    "pinyin": "tulufan",
+    "initials": "tlf",
+    "lat": 42.9513,
+    "lon": 89.1898
+  },
+  {
+    "id": "101130601",
+    "name": "库尔勒",
+    "province": "新疆",
+    "pinyin": "kuerle",
+    "initials": "kel",
+    "lat": 41.7259,
+    "lon": 86.1746,
+    "aliases": "巴音郭楞 bayinguoleng bygl 巴州"
+  },
+  {
+    "id": "101130701",
+    "name": "阿拉尔",
+    "province": "新疆",
+    "pinyin": "alaer",
+    "initials": "ale",
+    "lat": 40.5474,
+    "lon": 81.2806
+  },
+  {
+    "id": "101130801",
+    "name": "阿克苏",
+    "province": "新疆",
+    "pinyin": "akesu",
+    "initials": "aks",
+    "lat": 41.1688,
+    "lon": 80.2606
+  },
+  {
+    "id": "101130901",
+    "name": "喀什",
+    "province": "新疆",
+    "pinyin": "kashi",
+    "initials": "ks",
+    "lat": 39.4677,
+    "lon": 75.9897
+  },
+  {
+    "id": "101131001",
+    "name": "伊宁",
+    "province": "新疆",
+    "pinyin": "yining",
+    "initials": "yn",
+    "lat": 43.9169,
+    "lon": 81.3242,
+    "aliases": "伊犁 yili yl"
+  },
+  {
+    "id": "101131101",
+    "name": "塔城",
+    "province": "新疆",
+    "pinyin": "tacheng",
+    "initials": "tc",
+    "lat": 46.7453,
+    "lon": 82.9803
+  },
+  {
+    "id": "101131201",
+    "name": "哈密",
+    "province": "新疆",
+    "pinyin": "hami",
+    "initials": "hm",
+    "lat": 42.8185,
+    "lon": 93.5149
+  },
+  {
+    "id": "101131301",
+    "name": "和田",
+    "province": "新疆",
+    "pinyin": "hetian",
+    "initials": "ht",
+    "lat": 37.1142,
+    "lon": 79.9222
+  },
+  {
+    "id": "101131401",
+    "name": "阿勒泰",
+    "province": "新疆",
+    "pinyin": "aletai",
+    "initials": "alt",
+    "lat": 47.8449,
+    "lon": 88.1413
+  },
+  {
+    "id": "101131501",
+    "name": "阿图什",
+    "province": "新疆",
+    "pinyin": "atushi",
+    "initials": "ats",
+    "lat": 39.7161,
+    "lon": 76.1683,
+    "aliases": "克州 克孜勒苏 kezilesu kzls"
+  },
+  {
+    "id": "101131601",
+    "name": "博乐",
+    "province": "新疆",
+    "pinyin": "bole",
+    "initials": "bl",
+    "lat": 44.8998,
+    "lon": 82.0662,
+    "aliases": "博尔塔拉 boertala betl"
+  },
+  {
+    "id": "101140101",
+    "name": "拉萨",
+    "province": "西藏",
+    "pinyin": "lasa",
+    "initials": "ls",
+    "lat": 29.6525,
+    "lon": 91.1721
+  },
+  {
+    "id": "101140201",
+    "name": "日喀则",
+    "province": "西藏",
+    "pinyin": "rikaze",
+    "initials": "rkz",
+    "lat": 29.2669,
+    "lon": 88.8806
+  },
+  {
+    "id": "101140301",
+    "name": "山南",
+    "province": "西藏",
+    "pinyin": "shannan",
+    "initials": "sn",
+    "lat": 29.2371,
+    "lon": 91.7731
+  },
+  {
+    "id": "101140401",
+    "name": "林芝",
+    "province": "西藏",
+    "pinyin": "linzhi",
+    "initials": "lz",
+    "lat": 29.6491,
+    "lon": 94.3615
+  },
+  {
+    "id": "101140501",
+    "name": "昌都",
+    "province": "西藏",
+    "pinyin": "changdu",
+    "initials": "cd",
+    "lat": 31.1409,
+    "lon": 97.172
+  },
+  {
+    "id": "101140601",
+    "name": "那曲",
+    "province": "西藏",
+    "pinyin": "naqu",
+    "initials": "nq",
+    "lat": 31.4762,
+    "lon": 92.0512
+  },
+  {
+    "id": "101140701",
+    "name": "阿里",
+    "province": "西藏",
+    "pinyin": "ali",
+    "initials": "al",
+    "lat": 32.501,
+    "lon": 80.1058
+  },
+  {
+    "id": "101150101",
+    "name": "西宁",
+    "province": "青海",
+    "pinyin": "xining",
+    "initials": "xn",
+    "lat": 36.6171,
+    "lon": 101.7782
+  },
+  {
+    "id": "101150201",
+    "name": "海东",
+    "province": "青海",
+    "pinyin": "haidong",
+    "initials": "hd",
+    "lat": 36.5022,
+    "lon": 102.1043
+  },
+  {
+    "id": "101150301",
+    "name": "黄南",
+    "province": "青海",
+    "pinyin": "huangnan",
+    "initials": "hn",
+    "lat": 35.5195,
+    "lon": 102.0152
+  },
+  {
+    "id": "101150401",
+    "name": "海南州",
+    "province": "青海",
+    "pinyin": "hainanzhou",
+    "initials": "hnz",
+    "lat": 36.2864,
+    "lon": 100.6203
+  },
+  {
+    "id": "101150501",
+    "name": "果洛",
+    "province": "青海",
+    "pinyin": "guoluo",
+    "initials": "gl",
+    "lat": 34.4717,
+    "lon": 100.245
+  },
+  {
+    "id": "101150601",
+    "name": "玉树",
+    "province": "青海",
+    "pinyin": "yushu",
+    "initials": "ys",
+    "lat": 33.0058,
+    "lon": 97.0085
+  },
+  {
+    "id": "101150701",
+    "name": "德令哈",
+    "province": "青海",
+    "pinyin": "delingha",
+    "initials": "dlh",
+    "lat": 37.3695,
+    "lon": 97.3608,
+    "aliases": "海西 haixi hx"
+  },
+  {
+    "id": "101150801",
+    "name": "海北",
+    "province": "青海",
+    "pinyin": "haibei",
+    "initials": "hb",
+    "lat": 36.9543,
+    "lon": 100.901
+  },
+  {
+    "id": "101160101",
+    "name": "兰州",
+    "province": "甘肃",
+    "pinyin": "lanzhou",
+    "initials": "lz",
+    "lat": 36.0611,
+    "lon": 103.8343
+  },
+  {
+    "id": "101160201",
+    "name": "定西",
+    "province": "甘肃",
+    "pinyin": "dingxi",
+    "initials": "dx",
+    "lat": 35.5807,
+    "lon": 104.6263
+  },
+  {
+    "id": "101160301",
+    "name": "平凉",
+    "province": "甘肃",
+    "pinyin": "pingliang",
+    "initials": "pl",
+    "lat": 35.5427,
+    "lon": 106.6651
+  },
+  {
+    "id": "101160401",
+    "name": "庆阳",
+    "province": "甘肃",
+    "pinyin": "qingyang",
+    "initials": "qy",
+    "lat": 35.7098,
+    "lon": 107.6436
+  },
+  {
+    "id": "101160501",
+    "name": "武威",
+    "province": "甘肃",
+    "pinyin": "wuwei",
+    "initials": "ww",
+    "lat": 37.9283,
+    "lon": 102.638
+  },
+  {
+    "id": "101160601",
+    "name": "金昌",
+    "province": "甘肃",
+    "pinyin": "jinchang",
+    "initials": "jc",
+    "lat": 38.5201,
+    "lon": 102.188
+  },
+  {
+    "id": "101160701",
+    "name": "张掖",
+    "province": "甘肃",
+    "pinyin": "zhangye",
+    "initials": "zy",
+    "lat": 38.9259,
+    "lon": 100.4498
+  },
+  {
+    "id": "101160801",
+    "name": "酒泉",
+    "province": "甘肃",
+    "pinyin": "jiuquan",
+    "initials": "jq",
+    "lat": 39.7325,
+    "lon": 98.4944
+  },
+  {
+    "id": "101160808",
+    "name": "敦煌",
+    "province": "甘肃",
+    "pinyin": "dunhuang",
+    "initials": "dh",
+    "lat": 40.1421,
+    "lon": 94.662
+  },
+  {
+    "id": "101160901",
+    "name": "天水",
+    "province": "甘肃",
+    "pinyin": "tianshui",
+    "initials": "ts",
+    "lat": 34.5809,
+    "lon": 105.7249
+  },
+  {
+    "id": "101161001",
+    "name": "陇南",
+    "province": "甘肃",
+    "pinyin": "longnan",
+    "initials": "ln",
+    "lat": 33.4008,
+    "lon": 104.9221
+  },
+  {
+    "id": "101161101",
+    "name": "临夏",
+    "province": "甘肃",
+    "pinyin": "linxia",
+    "initials": "lx",
+    "lat": 35.6012,
+    "lon": 103.2105
+  },
+  {
+    "id": "101161201",
+    "name": "甘南",
+    "province": "甘肃",
+    "pinyin": "gannan",
+    "initials": "gn",
+    "lat": 34.9833,
+    "lon": 102.9113
+  },
+  {
+    "id": "101161301",
+    "name": "白银",
+    "province": "甘肃",
+    "pinyin": "baiyin",
+    "initials": "by",
+    "lat": 36.5448,
+    "lon": 104.1376
+  },
+  {
+    "id": "101161401",
+    "name": "嘉峪关",
+    "province": "甘肃",
+    "pinyin": "jiayuguan",
+    "initials": "jyg",
+    "lat": 39.7731,
+    "lon": 98.2892
+  },
+  {
+    "id": "101170101",
+    "name": "银川",
+    "province": "宁夏",
+    "pinyin": "yinchuan",
+    "initials": "yc",
+    "lat": 38.4872,
+    "lon": 106.2309
+  },
+  {
+    "id": "101170201",
+    "name": "石嘴山",
+    "province": "宁夏",
+    "pinyin": "shizuishan",
+    "initials": "szs",
+    "lat": 38.9843,
+    "lon": 106.383
+  },
+  {
+    "id": "101170301",
+    "name": "吴忠",
+    "province": "宁夏",
+    "pinyin": "wuzhong",
+    "initials": "wz",
+    "lat": 37.9975,
+    "lon": 106.1982
+  },
+  {
+    "id": "101170401",
+    "name": "固原",
+    "province": "宁夏",
+    "pinyin": "guyuan",
+    "initials": "gy",
+    "lat": 36.0159,
+    "lon": 106.2426
+  },
+  {
+    "id": "101170501",
+    "name": "中卫",
+    "province": "宁夏",
+    "pinyin": "zhongwei",
+    "initials": "zw",
+    "lat": 37.5002,
+    "lon": 105.1968
+  },
+  {
+    "id": "101180101",
+    "name": "郑州",
+    "province": "河南",
+    "pinyin": "zhengzhou",
+    "initials": "zz",
+    "lat": 34.7466,
+    "lon": 113.6254
+  },
+  {
+    "id": "101180201",
+    "name": "安阳",
+    "province": "河南",
+    "pinyin": "anyang",
+    "initials": "ay",
+    "lat": 36.0976,
+    "lon": 114.3928
+  },
+  {
+    "id": "101180301",
+    "name": "新乡",
+    "province": "河南",
+    "pinyin": "xinxiang",
+    "initials": "xx",
+    "lat": 35.303,
+    "lon": 113.9268
+  },
+  {
+    "id": "101180401",
+    "name": "许昌",
+    "province": "河南",
+    "pinyin": "xuchang",
+    "initials": "xc",
+    "lat": 34.0355,
+    "lon": 113.8526
+  },
+  {
+    "id": "101180501",
+    "name": "平顶山",
+    "province": "河南",
+    "pinyin": "pingdingshan",
+    "initials": "pds",
+    "lat": 33.7662,
+    "lon": 113.1928
+  },
+  {
+    "id": "101180601",
+    "name": "信阳",
+    "province": "河南",
+    "pinyin": "xinyang",
+    "initials": "xy",
+    "lat": 32.147,
+    "lon": 114.0913
+  },
+  {
+    "id": "101180701",
+    "name": "南阳",
+    "province": "河南",
+    "pinyin": "nanyang",
+    "initials": "ny",
+    "lat": 32.9906,
+    "lon": 112.5283
+  },
+  {
+    "id": "101180801",
+    "name": "开封",
+    "province": "河南",
+    "pinyin": "kaifeng",
+    "initials": "kf",
+    "lat": 34.7973,
+    "lon": 114.3076
+  },
+  {
+    "id": "101180901",
+    "name": "洛阳",
+    "province": "河南",
+    "pinyin": "luoyang",
+    "initials": "ly",
+    "lat": 34.6197,
+    "lon": 112.454
+  },
+  {
+    "id": "101181001",
+    "name": "商丘",
+    "province": "河南",
+    "pinyin": "shangqiu",
+    "initials": "sq",
+    "lat": 34.4142,
+    "lon": 115.6564
+  },
+  {
+    "id": "101181101",
+    "name": "焦作",
+    "province": "河南",
+    "pinyin": "jiaozuo",
+    "initials": "jz",
+    "lat": 35.2159,
+    "lon": 113.2418
+  },
+  {
+    "id": "101181201",
+    "name": "鹤壁",
+    "province": "河南",
+    "pinyin": "hebi",
+    "initials": "hb",
+    "lat": 35.7472,
+    "lon": 114.2973
+  },
+  {
+    "id": "101181301",
+    "name": "濮阳",
+    "province": "河南",
+    "pinyin": "puyang",
+    "initials": "py",
+    "lat": 35.7621,
+    "lon": 115.0293
+  },
+  {
+    "id": "101181401",
+    "name": "周口",
+    "province": "河南",
+    "pinyin": "zhoukou",
+    "initials": "zk",
+    "lat": 33.6261,
+    "lon": 114.6969
+  },
+  {
+    "id": "101181501",
+    "name": "漯河",
+    "province": "河南",
+    "pinyin": "luohe",
+    "initials": "lh",
+    "lat": 33.5814,
+    "lon": 114.0165
+  },
+  {
+    "id": "101181601",
+    "name": "驻马店",
+    "province": "河南",
+    "pinyin": "zhumadian",
+    "initials": "zmd",
+    "lat": 33.0115,
+    "lon": 114.0223
+  },
+  {
+    "id": "101181701",
+    "name": "三门峡",
+    "province": "河南",
+    "pinyin": "sanmenxia",
+    "initials": "smx",
+    "lat": 34.7724,
+    "lon": 111.2002
+  },
+  {
+    "id": "101181801",
+    "name": "济源",
+    "province": "河南",
+    "pinyin": "jiyuan",
+    "initials": "jy",
+    "lat": 35.0671,
+    "lon": 112.6027
+  },
+  {
+    "id": "101190101",
+    "name": "南京",
+    "province": "江苏",
+    "pinyin": "nanjing",
+    "initials": "nj",
+    "lat": 32.0603,
+    "lon": 118.7969
+  },
+  {
+    "id": "101190201",
+    "name": "无锡",
+    "province": "江苏",
+    "pinyin": "wuxi",
+    "initials": "wx",
+    "lat": 31.4912,
+    "lon": 120.3119
+  },
+  {
+    "id": "101190301",
+    "name": "镇江",
+    "province": "江苏",
+    "pinyin": "zhenjiang",
+    "initials": "zj",
+    "lat": 32.1878,
+    "lon": 119.4258
+  },
+  {
+    "id": "101190401",
+    "name": "苏州",
+    "province": "江苏",
+    "pinyin": "suzhou",
+    "initials": "sz",
+    "lat": 31.2989,
+    "lon": 120.5853
+  },
+  {
+    "id": "101190404",
+    "name": "昆山",
+    "province": "江苏",
+    "pinyin": "kunshan",
+    "initials": "ks",
+    "lat": 31.3856,
+    "lon": 120.9807
+  },
+  {
+    "id": "101190402",
+    "name": "常熟",
+    "province": "江苏",
+    "pinyin": "changshu",
+    "initials": "cs",
+    "lat": 31.6538,
+    "lon": 120.7525
+  },
+  {
+    "id": "101190501",
+    "name": "南通",
+    "province": "江苏",
+    "pinyin": "nantong",
+    "initials": "nt",
+    "lat": 31.9802,
+    "lon": 120.8943
+  },
+  {
+    "id": "101190601",
+    "name": "扬州",
+    "province": "江苏",
+    "pinyin": "yangzhou",
+    "initials": "yz",
+    "lat": 32.3942,
+    "lon": 119.4129
+  },
+  {
+    "id": "101190701",
+    "name": "盐城",
+    "province": "江苏",
+    "pinyin": "yancheng",
+    "initials": "yc",
+    "lat": 33.3474,
+    "lon": 120.1636
+  },
+  {
+    "id": "101190801",
+    "name": "徐州",
+    "province": "江苏",
+    "pinyin": "xuzhou",
+    "initials": "xz",
+    "lat": 34.2058,
+    "lon": 117.2841
+  },
+  {
+    "id": "101190901",
+    "name": "淮安",
+    "province": "江苏",
+    "pinyin": "huaian",
+    "initials": "ha",
+    "lat": 33.6104,
+    "lon": 119.0153
+  },
+  {
+    "id": "101191001",
+    "name": "连云港",
+    "province": "江苏",
+    "pinyin": "lianyungang",
+    "initials": "lyg",
+    "lat": 34.5967,
+    "lon": 119.2216
+  },
+  {
+    "id": "101191101",
+    "name": "常州",
+    "province": "江苏",
+    "pinyin": "changzhou",
+    "initials": "cz",
+    "lat": 31.8112,
+    "lon": 119.9741
+  },
+  {
+    "id": "101191201",
+    "name": "泰州",
+    "province": "江苏",
+    "pinyin": "taizhou",
+    "initials": "tz",
+    "lat": 32.4558,
+    "lon": 119.9231
+  },
+  {
+    "id": "101191301",
+    "name": "宿迁",
+    "province": "江苏",
+    "pinyin": "suqian",
+    "initials": "sq",
+    "lat": 33.9632,
+    "lon": 118.2755
+  },
+  {
+    "id": "101200101",
+    "name": "武汉",
+    "province": "湖北",
+    "pinyin": "wuhan",
+    "initials": "wh",
+    "lat": 30.5928,
+    "lon": 114.3055
+  },
+  {
+    "id": "101200201",
+    "name": "襄阳",
+    "province": "湖北",
+    "pinyin": "xiangyang",
+    "initials": "xy",
+    "lat": 32.009,
+    "lon": 112.1224
+  },
+  {
+    "id": "101200301",
+    "name": "鄂州",
+    "province": "湖北",
+    "pinyin": "ezhou",
+    "initials": "ez",
+    "lat": 30.3919,
+    "lon": 114.8949
+  },
+  {
+    "id": "101200401",
+    "name": "孝感",
+    "province": "湖北",
+    "pinyin": "xiaogan",
+    "initials": "xg",
+    "lat": 30.9246,
+    "lon": 113.9169
+  },
+  {
+    "id": "101200501",
+    "name": "黄冈",
+    "province": "湖北",
+    "pinyin": "huanggang",
+    "initials": "hg",
+    "lat": 30.4539,
+    "lon": 114.8723
+  },
+  {
+    "id": "101200601",
+    "name": "黄石",
+    "province": "湖北",
+    "pinyin": "huangshi",
+    "initials": "hs",
+    "lat": 30.2,
+    "lon": 115.0385
+  },
+  {
+    "id": "101200701",
+    "name": "咸宁",
+    "province": "湖北",
+    "pinyin": "xianning",
+    "initials": "xn",
+    "lat": 29.8414,
+    "lon": 114.3225
+  },
+  {
+    "id": "101200801",
+    "name": "荆州",
+    "province": "湖北",
+    "pinyin": "jingzhou",
+    "initials": "jz",
+    "lat": 30.3352,
+    "lon": 112.2397
+  },
+  {
+    "id": "101200901",
+    "name": "宜昌",
+    "province": "湖北",
+    "pinyin": "yichang",
+    "initials": "yc",
+    "lat": 30.692,
+    "lon": 111.2865
+  },
+  {
+    "id": "101201001",
+    "name": "恩施",
+    "province": "湖北",
+    "pinyin": "enshi",
+    "initials": "es",
+    "lat": 30.2722,
+    "lon": 109.4882
+  },
+  {
+    "id": "101201101",
+    "name": "十堰",
+    "province": "湖北",
+    "pinyin": "shiyan",
+    "initials": "sy",
+    "lat": 32.6294,
+    "lon": 110.798
+  },
+  {
+    "id": "101201201",
+    "name": "神农架",
+    "province": "湖北",
+    "pinyin": "shennongjia",
+    "initials": "snj",
+    "lat": 31.7445,
+    "lon": 110.6761
+  },
+  {
+    "id": "101201301",
+    "name": "随州",
+    "province": "湖北",
+    "pinyin": "suizhou",
+    "initials": "sz",
+    "lat": 31.6902,
+    "lon": 113.3825
+  },
+  {
+    "id": "101201401",
+    "name": "荆门",
+    "province": "湖北",
+    "pinyin": "jingmen",
+    "initials": "jm",
+    "lat": 31.0354,
+    "lon": 112.1993
+  },
+  {
+    "id": "101201501",
+    "name": "天门",
+    "province": "湖北",
+    "pinyin": "tianmen",
+    "initials": "tm",
+    "lat": 30.6633,
+    "lon": 113.1659
+  },
+  {
+    "id": "101201601",
+    "name": "仙桃",
+    "province": "湖北",
+    "pinyin": "xiantao",
+    "initials": "xt",
+    "lat": 30.3625,
+    "lon": 113.4545
+  },
+  {
+    "id": "101201701",
+    "name": "潜江",
+    "province": "湖北",
+    "pinyin": "qianjiang",
+    "initials": "qj",
+    "lat": 30.4015,
+    "lon": 112.8993
+  },
+  {
+    "id": "101210101",
+    "name": "杭州",
+    "province": "浙江",
+    "pinyin": "hangzhou",
+    "initials": "hz",
+    "lat": 30.2741,
+    "lon": 120.1551
+  },
+  {
+    "id": "101210201",
+    "name": "湖州",
+    "province": "浙江",
+    "pinyin": "huzhou",
+    "initials": "hz",
+    "lat": 30.8943,
+    "lon": 120.0868
+  },
+  {
+    "id": "101210301",
+    "name": "嘉兴",
+    "province": "浙江",
+    "pinyin": "jiaxing",
+    "initials": "jx",
+    "lat": 30.7461,
+    "lon": 120.7555
+  },
+  {
+    "id": "101210401",
+    "name": "宁波",
+    "province": "浙江",
+    "pinyin": "ningbo",
+    "initials": "nb",
+    "lat": 29.8683,
+    "lon": 121.544
+  },
+  {
+    "id": "101210501",
+    "name": "绍兴",
+    "province": "浙江",
+    "pinyin": "shaoxing",
+    "initials": "sx",
+    "lat": 30.0298,
+    "lon": 120.5803
+  },
+  {
+    "id": "101210601",
+    "name": "台州",
+    "province": "浙江",
+    "pinyin": "taizhou",
+    "initials": "tz",
+    "lat": 28.6564,
+    "lon": 121.4208
+  },
+  {
+    "id": "101210701",
+    "name": "温州",
+    "province": "浙江",
+    "pinyin": "wenzhou",
+    "initials": "wz",
+    "lat": 27.9943,
+    "lon": 120.6994
+  },
+  {
+    "id": "101210801",
+    "name": "丽水",
+    "province": "浙江",
+    "pinyin": "lishui",
+    "initials": "ls",
+    "lat": 28.4676,
+    "lon": 119.9229
+  },
+  {
+    "id": "101210901",
+    "name": "金华",
+    "province": "浙江",
+    "pinyin": "jinhua",
+    "initials": "jh",
+    "lat": 29.0791,
+    "lon": 119.6474
+  },
+  {
+    "id": "101210904",
+    "name": "义乌",
+    "province": "浙江",
+    "pinyin": "yiwu",
+    "initials": "yw",
+    "lat": 29.3069,
+    "lon": 120.0751
+  },
+  {
+    "id": "101211001",
+    "name": "衢州",
+    "province": "浙江",
+    "pinyin": "quzhou",
+    "initials": "qz",
+    "lat": 28.9701,
+    "lon": 118.8595
+  },
+  {
+    "id": "101211101",
+    "name": "舟山",
+    "province": "浙江",
+    "pinyin": "zhoushan",
+    "initials": "zs",
+    "lat": 29.9855,
+    "lon": 122.2072
+  },
+  {
+    "id": "101220101",
+    "name": "合肥",
+    "province": "安徽",
+    "pinyin": "hefei",
+    "initials": "hf",
+    "lat": 31.8206,
+    "lon": 117.2272
+  },
+  {
+    "id": "101220201",
+    "name": "蚌埠",
+    "province": "安徽",
+    "pinyin": "bengbu",
+    "initials": "bb",
+    "lat": 32.9163,
+    "lon": 117.3897
+  },
+  {
+    "id": "101220301",
+    "name": "芜湖",
+    "province": "安徽",
+    "pinyin": "wuhu",
+    "initials": "wh",
+    "lat": 31.3529,
+    "lon": 118.4329
+  },
+  {
+    "id": "101220401",
+    "name": "淮南",
+    "province": "安徽",
+    "pinyin": "huainan",
+    "initials": "hn",
+    "lat": 32.6255,
+    "lon": 116.9999
+  },
+  {
+    "id": "101220501",
+    "name": "马鞍山",
+    "province": "安徽",
+    "pinyin": "maanshan",
+    "initials": "mas",
+    "lat": 31.6705,
+    "lon": 118.5067
+  },
+  {
+    "id": "101220601",
+    "name": "安庆",
+    "province": "安徽",
+    "pinyin": "anqing",
+    "initials": "aq",
+    "lat": 30.5429,
+    "lon": 117.0635
+  },
+  {
+    "id": "101220701",
+    "name": "宿州",
+    "province": "安徽",
+    "pinyin": "suzhou",
+    "initials": "sz",
+    "lat": 33.6462,
+    "lon": 116.9641
+  },
+  {
+    "id": "101220801",
+    "name": "阜阳",
+    "province": "安徽",
+    "pinyin": "fuyang",
+    "initials": "fy",
+    "lat": 32.8896,
+    "lon": 115.8142
+  },
+  {
+    "id": "101220901",
+    "name": "亳州",
+    "province": "安徽",
+    "pinyin": "bozhou",
+    "initials": "bz",
+    "lat": 33.8446,
+    "lon": 115.7787
+  },
+  {
+    "id": "101221001",
+    "name": "黄山",
+    "province": "安徽",
+    "pinyin": "huangshan",
+    "initials": "hs",
+    "lat": 29.7147,
+    "lon": 118.3375
+  },
+  {
+    "id": "101221101",
+    "name": "滁州",
+    "province": "安徽",
+    "pinyin": "chuzhou",
+    "initials": "cz",
+    "lat": 32.2557,
+    "lon": 118.3335
+  },
+  {
+    "id": "101221201",
+    "name": "淮北",
+    "province": "安徽",
+    "pinyin": "huaibei",
+    "initials": "hb",
+    "lat": 33.9558,
+    "lon": 116.7983
+  },
+  {
+    "id": "101221301",
+    "name": "铜陵",
+    "province": "安徽",
+    "pinyin": "tongling",
+    "initials": "tl",
+    "lat": 30.9445,
+    "lon": 117.8121
+  },
+  {
+    "id": "101221401",
+    "name": "宣城",
+    "province": "安徽",
+    "pinyin": "xuancheng",
+    "initials": "xc",
+    "lat": 30.9407,
+    "lon": 118.7588
+  },
+  {
+    "id": "101221501",
+    "name": "六安",
+    "province": "安徽",
+    "pinyin": "luan",
+    "initials": "la",
+    "lat": 31.7337,
+    "lon": 116.5197
+  },
+  {
+    "id": "101221701",
+    "name": "池州",
+    "province": "安徽",
+    "pinyin": "chizhou",
+    "initials": "cz",
+    "lat": 30.6648,
+    "lon": 117.4916
+  },
+  {
+    "id": "101230101",
+    "name": "福州",
+    "province": "福建",
+    "pinyin": "fuzhou",
+    "initials": "fz",
+    "lat": 26.0745,
+    "lon": 119.2965
+  },
+  {
+    "id": "101230201",
+    "name": "厦门",
+    "province": "福建",
+    "pinyin": "xiamen",
+    "initials": "xm",
+    "lat": 24.4798,
+    "lon": 118.0894
+  },
+  {
+    "id": "101230301",
+    "name": "宁德",
+    "province": "福建",
+    "pinyin": "ningde",
+    "initials": "nd",
+    "lat": 26.6657,
+    "lon": 119.5479
+  },
+  {
+    "id": "101230401",
+    "name": "莆田",
+    "province": "福建",
+    "pinyin": "putian",
+    "initials": "pt",
+    "lat": 25.4541,
+    "lon": 119.0078
+  },
+  {
+    "id": "101230501",
+    "name": "泉州",
+    "province": "福建",
+    "pinyin": "quanzhou",
+    "initials": "qz",
+    "lat": 24.8741,
+    "lon": 118.6757
+  },
+  {
+    "id": "101230601",
+    "name": "漳州",
+    "province": "福建",
+    "pinyin": "zhangzhou",
+    "initials": "zz",
+    "lat": 24.513,
+    "lon": 117.6471
+  },
+  {
+    "id": "101230701",
+    "name": "龙岩",
+    "province": "福建",
+    "pinyin": "longyan",
+    "initials": "ly",
+    "lat": 25.0751,
+    "lon": 117.0177
+  },
+  {
+    "id": "101230801",
+    "name": "三明",
+    "province": "福建",
+    "pinyin": "sanming",
+    "initials": "sm",
+    "lat": 26.2634,
+    "lon": 117.6387
+  },
+  {
+    "id": "101230901",
+    "name": "南平",
+    "province": "福建",
+    "pinyin": "nanping",
+    "initials": "np",
+    "lat": 26.6418,
+    "lon": 118.1777
+  },
+  {
+    "id": "101240101",
+    "name": "南昌",
+    "province": "江西",
+    "pinyin": "nanchang",
+    "initials": "nc",
+    "lat": 28.6829,
+    "lon": 115.8582
+  },
+  {
+    "id": "101240201",
+    "name": "九江",
+    "province": "江西",
+    "pinyin": "jiujiang",
+    "initials": "jj",
+    "lat": 29.7051,
+    "lon": 116.0019
+  },
+  {
+    "id": "101240301",
+    "name": "上饶",
+    "province": "江西",
+    "pinyin": "shangrao",
+    "initials": "sr",
+    "lat": 28.4549,
+    "lon": 117.9434
+  },
+  {
+    "id": "101240401",
+    "name": "抚州",
+    "province": "江西",
+    "pinyin": "fuzhou",
+    "initials": "fz",
+    "lat": 27.9492,
+    "lon": 116.3584
+  },
+  {
+    "id": "101240501",
+    "name": "宜春",
+    "province": "江西",
+    "pinyin": "yichun",
+    "initials": "yc",
+    "lat": 27.8156,
+    "lon": 114.4168
+  },
+  {
+    "id": "101240601",
+    "name": "吉安",
+    "province": "江西",
+    "pinyin": "jian",
+    "initials": "ja",
+    "lat": 27.113,
+    "lon": 114.9929
+  },
+  {
+    "id": "101240701",
+    "name": "赣州",
+    "province": "江西",
+    "pinyin": "ganzhou",
+    "initials": "gz",
+    "lat": 25.8318,
+    "lon": 114.935
+  },
+  {
+    "id": "101240801",
+    "name": "景德镇",
+    "province": "江西",
+    "pinyin": "jingdezhen",
+    "initials": "jdz",
+    "lat": 29.2688,
+    "lon": 117.1784
+  },
+  {
+    "id": "101240901",
+    "name": "萍乡",
+    "province": "江西",
+    "pinyin": "pingxiang",
+    "initials": "px",
+    "lat": 27.6229,
+    "lon": 113.8547
+  },
+  {
+    "id": "101241001",
+    "name": "新余",
+    "province": "江西",
+    "pinyin": "xinyu",
+    "initials": "xy",
+    "lat": 27.8178,
+    "lon": 114.9174
+  },
+  {
+    "id": "101241101",
+    "name": "鹰潭",
+    "province": "江西",
+    "pinyin": "yingtan",
+    "initials": "yt",
+    "lat": 28.2602,
+    "lon": 117.0692
+  },
+  {
+    "id": "101250101",
+    "name": "长沙",
+    "province": "湖南",
+    "pinyin": "changsha",
+    "initials": "cs",
+    "lat": 28.2282,
+    "lon": 112.9388
+  },
+  {
+    "id": "101250201",
+    "name": "湘潭",
+    "province": "湖南",
+    "pinyin": "xiangtan",
+    "initials": "xt",
+    "lat": 27.8297,
+    "lon": 112.9441
+  },
+  {
+    "id": "101250301",
+    "name": "株洲",
+    "province": "湖南",
+    "pinyin": "zhuzhou",
+    "initials": "zz",
+    "lat": 27.8274,
+    "lon": 113.1338
+  },
+  {
+    "id": "101250401",
+    "name": "衡阳",
+    "province": "湖南",
+    "pinyin": "hengyang",
+    "initials": "hy",
+    "lat": 26.8938,
+    "lon": 112.572
+  },
+  {
+    "id": "101250501",
+    "name": "郴州",
+    "province": "湖南",
+    "pinyin": "chenzhou",
+    "initials": "cz",
+    "lat": 25.7705,
+    "lon": 113.0147
+  },
+  {
+    "id": "101250601",
+    "name": "常德",
+    "province": "湖南",
+    "pinyin": "changde",
+    "initials": "cd",
+    "lat": 29.0317,
+    "lon": 111.6985
+  },
+  {
+    "id": "101250701",
+    "name": "益阳",
+    "province": "湖南",
+    "pinyin": "yiyang",
+    "initials": "yy",
+    "lat": 28.5539,
+    "lon": 112.3552
+  },
+  {
+    "id": "101250801",
+    "name": "娄底",
+    "province": "湖南",
+    "pinyin": "loudi",
+    "initials": "ld",
+    "lat": 27.7017,
+    "lon": 111.996
+  },
+  {
+    "id": "101250901",
+    "name": "邵阳",
+    "province": "湖南",
+    "pinyin": "shaoyang",
+    "initials": "sy",
+    "lat": 27.2389,
+    "lon": 111.4677
+  },
+  {
+    "id": "101251001",
+    "name": "岳阳",
+    "province": "湖南",
+    "pinyin": "yueyang",
+    "initials": "yy",
+    "lat": 29.3571,
+    "lon": 113.1289
+  },
+  {
+    "id": "101251101",
+    "name": "张家界",
+    "province": "湖南",
+    "pinyin": "zhangjiajie",
+    "initials": "zjj",
+    "lat": 29.1171,
+    "lon": 110.4792
+  },
+  {
+    "id": "101251201",
+    "name": "怀化",
+    "province": "湖南",
+    "pinyin": "huaihua",
+    "initials": "hh",
+    "lat": 27.5697,
+    "lon": 110.0016
+  },
+  {
+    "id": "101251401",
+    "name": "永州",
+    "province": "湖南",
+    "pinyin": "yongzhou",
+    "initials": "yz",
+    "lat": 26.4203,
+    "lon": 111.6134
+  },
+  {
+    "id": "101251501",
+    "name": "吉首",
+    "province": "湖南",
+    "pinyin": "jishou",
+    "initials": "js",
+    "lat": 28.2623,
+    "lon": 109.698,
+    "aliases": "湘西 xiangxi xx"
+  },
+  {
+    "id": "101260101",
+    "name": "贵阳",
+    "province": "贵州",
+    "pinyin": "guiyang",
+    "initials": "gy",
+    "lat": 26.647,
+    "lon": 106.6302
+  },
+  {
+    "id": "101260201",
+    "name": "遵义",
+    "province": "贵州",
+    "pinyin": "zunyi",
+    "initials": "zy",
+    "lat": 27.7257,
+    "lon": 106.9274
+  },
+  {
+    "id": "101260301",
+    "name": "安顺",
+    "province": "贵州",
+    "pinyin": "anshun",
+    "initials": "as",
+    "lat": 26.2531,
+    "lon": 105.9476
+  },
+  {
+    "id": "101260401",
+    "name": "都匀",
+    "province": "贵州",
+    "pinyin": "duyun",
+    "initials": "dy",
+    "lat": 26.2582,
+    "lon": 107.5186,
+    "aliases": "黔南 qiannan qn"
+  },
+  {
+    "id": "101260501",
+    "name": "凯里",
+    "province": "贵州",
+    "pinyin": "kaili",
+    "initials": "kl",
+    "lat": 26.5668,
+    "lon": 107.981,
+    "aliases": "黔东南 qiandongnan qdn"
+  },
+  {
+    "id": "101260601",
+    "name": "铜仁",
+    "province": "贵州",
+    "pinyin": "tongren",
+    "initials": "tr",
+    "lat": 27.7315,
+    "lon": 109.1896
+  },
+  {
+    "id": "101260701",
+    "name": "毕节",
+    "province": "贵州",
+    "pinyin": "bijie",
+    "initials": "bj",
+    "lat": 27.2985,
+    "lon": 105.305
+  },
+  {
+    "id": "101260801",
+    "name": "六盘水",
+    "province": "贵州",
+    "pinyin": "liupanshui",
+    "initials": "lps",
+    "lat": 26.5927,
+    "lon": 104.8304
+  },
+  {
+    "id": "101260901",
+    "name": "兴义",
+    "province": "贵州",
+    "pinyin": "xingyi",
+    "initials": "xy",
+    "lat": 25.0881,
+    "lon": 104.9064,
+    "aliases": "黔西南 qianxinan qxn"
+  },
+  {
+    "id": "101270101",
+    "name": "成都",
+    "province": "四川",
+    "pinyin": "chengdu",
+    "initials": "cd",
+    "lat": 30.5728,
+    "lon": 104.0668
+  },
+  {
+    "id": "101270201",
+    "name": "攀枝花",
+    "province": "四川",
+    "pinyin": "panzhihua",
+    "initials": "pzh",
+    "lat": 26.5823,
+    "lon": 101.7186
+  },
+  {
+    "id": "101270301",
+    "name": "自贡",
+    "province": "四川",
+    "pinyin": "zigong",
+    "initials": "zg",
+    "lat": 29.339,
+    "lon": 104.7784
+  },
+  {
+    "id": "101270401",
+    "name": "绵阳",
+    "province": "四川",
+    "pinyin": "mianyang",
+    "initials": "my",
+    "lat": 31.4675,
+    "lon": 104.6791
+  },
+  {
+    "id": "101270501",
+    "name": "南充",
+    "province": "四川",
+    "pinyin": "nanchong",
+    "initials": "nc",
+    "lat": 30.8378,
+    "lon": 106.1107
+  },
+  {
+    "id": "101270601",
+    "name": "达州",
+    "province": "四川",
+    "pinyin": "dazhou",
+    "initials": "dz",
+    "lat": 31.2096,
+    "lon": 107.468
+  },
+  {
+    "id": "101270701",
+    "name": "遂宁",
+    "province": "四川",
+    "pinyin": "suining",
+    "initials": "sn",
+    "lat": 30.5329,
+    "lon": 105.5929
+  },
+  {
+    "id": "101270801",
+    "name": "广安",
+    "province": "四川",
+    "pinyin": "guangan",
+    "initials": "ga",
+    "lat": 30.456,
+    "lon": 106.6332
+  },
+  {
+    "id": "101270901",
+    "name": "巴中",
+    "province": "四川",
+    "pinyin": "bazhong",
+    "initials": "bz",
+    "lat": 31.8679,
+    "lon": 106.7475
+  },
+  {
+    "id": "101271001",
+    "name": "泸州",
+    "province": "四川",
+    "pinyin": "luzhou",
+    "initials": "lz",
+    "lat": 28.8718,
+    "lon": 105.4423
+  },
+  {
+    "id": "101271101",
+    "name": "宜宾",
+    "province": "四川",
+    "pinyin": "yibin",
+    "initials": "yb",
+    "lat": 28.7518,
+    "lon": 104.6434
+  },
+  {
+    "id": "101271201",
+    "name": "内江",
+    "province": "四川",
+    "pinyin": "neijiang",
+    "initials": "nj",
+    "lat": 29.5802,
+    "lon": 105.0584
+  },
+  {
+    "id": "101271301",
+    "name": "资阳",
+    "province": "四川",
+    "pinyin": "ziyang",
+    "initials": "zy",
+    "lat": 30.1289,
+    "lon": 104.6276
+  },
+  {
+    "id": "101271401",
+    "name": "乐山",
+    "province": "四川",
+    "pinyin": "leshan",
+    "initials": "ls",
+    "lat": 29.5521,
+    "lon": 103.7656
+  },
+  {
+    "id": "101271501",
+    "name": "眉山",
+    "province": "四川",
+    "pinyin": "meishan",
+    "initials": "ms",
+    "lat": 30.0754,
+    "lon": 103.8485
+  },
+  {
+    "id": "101271601",
+    "name": "西昌",
+    "province": "四川",
+    "pinyin": "xichang",
+    "initials": "xc",
+    "lat": 27.8946,
+    "lon": 102.2641,
+    "aliases": "凉山 liangshan ls"
+  },
+  {
+    "id": "101271701",
+    "name": "雅安",
+    "province": "四川",
+    "pinyin": "yaan",
+    "initials": "ya",
+    "lat": 29.9805,
+    "lon": 103.0133
+  },
+  {
+    "id": "101271801",
+    "name": "康定",
+    "province": "四川",
+    "pinyin": "kangding",
+    "initials": "kd",
+    "lat": 30.0499,
+    "lon": 101.9625,
+    "aliases": "甘孜 ganzi gz"
+  },
+  {
+    "id": "101271901",
+    "name": "马尔康",
+    "province": "四川",
+    "pinyin": "maerkang",
+    "initials": "mek",
+    "lat": 31.9058,
+    "lon": 102.2064,
+    "aliases": "阿坝 aba ab"
+  },
+  {
+    "id": "101272001",
+    "name": "德阳",
+    "province": "四川",
+    "pinyin": "deyang",
+    "initials": "dy",
+    "lat": 31.1269,
+    "lon": 104.3979
+  },
+  {
+    "id": "101272101",
+    "name": "广元",
+    "province": "四川",
+    "pinyin": "guangyuan",
+    "initials": "gy",
+    "lat": 32.4354,
+    "lon": 105.8434
+  },
+  {
+    "id": "101280101",
+    "name": "广州",
+    "province": "广东",
+    "pinyin": "guangzhou",
+    "initials": "gz",
+    "lat": 23.1291,
+    "lon": 113.2644
+  },
+  {
+    "id": "101280201",
+    "name": "韶关",
+    "province": "广东",
+    "pinyin": "shaoguan",
+    "initials": "sg",
+    "lat": 24.8104,
+    "lon": 113.5975
+  },
+  {
+    "id": "101280301",
+    "name": "惠州",
+    "province": "广东",
+    "pinyin": "huizhou",
+    "initials": "hz",
+    "lat": 23.1118,
+    "lon": 114.4162
+  },
+  {
+    "id": "101280401",
+    "name": "梅州",
+    "province": "广东",
+    "pinyin": "meizhou",
+    "initials": "mz",
+    "lat": 24.2886,
+    "lon": 116.1222
+  },
+  {
+    "id": "101280501",
+    "name": "汕头",
+    "province": "广东",
+    "pinyin": "shantou",
+    "initials": "st",
+    "lat": 23.3541,
+    "lon": 116.682
+  },
+  {
+    "id": "101280601",
+    "name": "深圳",
+    "province": "广东",
+    "pinyin": "shenzhen",
+    "initials": "sz",
+    "lat": 22.5431,
+    "lon": 114.0579
+  },
+  {
+    "id": "101280701",
+    "name": "珠海",
+    "province": "广东",
+    "pinyin": "zhuhai",
+    "initials": "zh",
+    "lat": 22.271,
+    "lon": 113.5767
+  },
+  {
+    "id": "101280800",
+    "name": "佛山",
+    "province": "广东",
+    "pinyin": "foshan",
+    "initials": "fs",
+    "lat": 23.0215,
+    "lon": 113.1214
+  },
+  {
+    "id": "101280901",
+    "name": "肇庆",
+    "province": "广东",
+    "pinyin": "zhaoqing",
+    "initials": "zq",
+    "lat": 23.0472,
+    "lon": 112.4651
+  },
+  {
+    "id": "101281001",
+    "name": "湛江",
+    "province": "广东",
+    "pinyin": "zhanjiang",
+    "initials": "zj",
+    "lat": 21.2707,
+    "lon": 110.3594
+  },
+  {
+    "id": "101281101",
+    "name": "江门",
+    "province": "广东",
+    "pinyin": "jiangmen",
+    "initials": "jm",
+    "lat": 22.5787,
+    "lon": 113.0819
+  },
+  {
+    "id": "101281201",
+    "name": "河源",
+    "province": "广东",
+    "pinyin": "heyuan",
+    "initials": "hy",
+    "lat": 23.7435,
+    "lon": 114.7004
+  },
+  {
+    "id": "101281301",
+    "name": "清远",
+    "province": "广东",
+    "pinyin": "qingyuan",
+    "initials": "qy",
+    "lat": 23.6818,
+    "lon": 113.056
+  },
+  {
+    "id": "101281401",
+    "name": "云浮",
+    "province": "广东",
+    "pinyin": "yunfu",
+    "initials": "yf",
+    "lat": 22.915,
+    "lon": 112.0445
+  },
+  {
+    "id": "101281501",
+    "name": "潮州",
+    "province": "广东",
+    "pinyin": "chaozhou",
+    "initials": "cz",
+    "lat": 23.657,
+    "lon": 116.6226
+  },
+  {
+    "id": "101281601",
+    "name": "东莞",
+    "province": "广东",
+    "pinyin": "dongguan",
+    "initials": "dg",
+    "lat": 23.0207,
+    "lon": 113.7518
+  },
+  {
+    "id": "101281701",
+    "name": "中山",
+    "province": "广东",
+    "pinyin": "zhongshan",
+    "initials": "zs",
+    "lat": 22.5176,
+    "lon": 113.3928
+  },
+  {
+    "id": "101281801",
+    "name": "阳江",
+    "province": "广东",
+    "pinyin": "yangjiang",
+    "initials": "yj",
+    "lat": 21.858,
+    "lon": 111.9822
+  },
+  {
+    "id": "101281901",
+    "name": "揭阳",
+    "province": "广东",
+    "pinyin": "jieyang",
+    "initials": "jy",
+    "lat": 23.5499,
+    "lon": 116.3728
+  },
+  {
+    "id": "101282001",
+    "name": "茂名",
+    "province": "广东",
+    "pinyin": "maoming",
+    "initials": "mm",
+    "lat": 21.663,
+    "lon": 110.9254
+  },
+  {
+    "id": "101282101",
+    "name": "汕尾",
+    "province": "广东",
+    "pinyin": "shanwei",
+    "initials": "sw",
+    "lat": 22.7862,
+    "lon": 115.3753
+  },
+  {
+    "id": "101290101",
+    "name": "昆明",
+    "province": "云南",
+    "pinyin": "kunming",
+    "initials": "km",
+    "lat": 24.8801,
+    "lon": 102.8329
+  },
+  {
+    "id": "101290201",
+    "name": "大理",
+    "province": "云南",
+    "pinyin": "dali",
+    "initials": "dl",
+    "lat": 25.6065,
+    "lon": 100.2676
+  },
+  {
+    "id": "101290301",
+    "name": "红河",
+    "province": "云南",
+    "pinyin": "honghe",
+    "initials": "hh",
+    "lat": 23.3631,
+    "lon": 103.3748
+  },
+  {
+    "id": "101290401",
+    "name": "曲靖",
+    "province": "云南",
+    "pinyin": "qujing",
+    "initials": "qj",
+    "lat": 25.49,
+    "lon": 103.7962
+  },
+  {
+    "id": "101290501",
+    "name": "保山",
+    "province": "云南",
+    "pinyin": "baoshan",
+    "initials": "bs",
+    "lat": 25.112,
+    "lon": 99.1618
+  },
+  {
+    "id": "101290601",
+    "name": "文山",
+    "province": "云南",
+    "pinyin": "wenshan",
+    "initials": "ws",
+    "lat": 23.3976,
+    "lon": 104.2155
+  },
+  {
+    "id": "101290701",
+    "name": "玉溪",
+    "province": "云南",
+    "pinyin": "yuxi",
+    "initials": "yx",
+    "lat": 24.3518,
+    "lon": 102.5465
+  },
+  {
+    "id": "101290801",
+    "name": "楚雄",
+    "province": "云南",
+    "pinyin": "chuxiong",
+    "initials": "cx",
+    "lat": 25.0455,
+    "lon": 101.528
+  },
+  {
+    "id": "101290901",
+    "name": "普洱",
+    "province": "云南",
+    "pinyin": "puer",
+    "initials": "pe",
+    "lat": 22.8251,
+    "lon": 100.9665
+  },
+  {
+    "id": "101291001",
+    "name": "昭通",
+    "province": "云南",
+    "pinyin": "zhaotong",
+    "initials": "zt",
+    "lat": 27.3383,
+    "lon": 103.7175
+  },
+  {
+    "id": "101291101",
+    "name": "临沧",
+    "province": "云南",
+    "pinyin": "lincang",
+    "initials": "lc",
+    "lat": 23.8843,
+    "lon": 100.0888
+  },
+  {
+    "id": "101291201",
+    "name": "怒江",
+    "province": "云南",
+    "pinyin": "nujiang",
+    "initials": "nj",
+    "lat": 25.8176,
+    "lon": 98.8567
+  },
+  {
+    "id": "101291301",
+    "name": "香格里拉",
+    "province": "云南",
+    "pinyin": "xianggelila",
+    "initials": "xgll",
+    "lat": 27.8189,
+    "lon": 99.7022,
+    "aliases": "迪庆 diqing dq"
+  },
+  {
+    "id": "101291401",
+    "name": "丽江",
+    "province": "云南",
+    "pinyin": "lijiang",
+    "initials": "lj",
+    "lat": 26.855,
+    "lon": 100.2278
+  },
+  {
+    "id": "101291501",
+    "name": "德宏",
+    "province": "云南",
+    "pinyin": "dehong",
+    "initials": "dh",
+    "lat": 24.4334,
+    "lon": 98.5849,
+    "aliases": "芒市 mangshi ms"
+  },
+  {
+    "id": "101291601",
+    "name": "景洪",
+    "province": "云南",
+    "pinyin": "jinghong",
+    "initials": "jh",
+    "lat": 22.008,
+    "lon": 100.7972,
+    "aliases": "西双版纳 xishuangbanna xsbn"
+  },
+  {
+    "id": "101300101",
+    "name": "南宁",
+    "province": "广西",
+    "pinyin": "nanning",
+    "initials": "nn",
+    "lat": 22.817,
+    "lon": 108.3665
+  },
+  {
+    "id": "101300201",
+    "name": "崇左",
+    "province": "广西",
+    "pinyin": "chongzuo",
+    "initials": "cz",
+    "lat": 22.3773,
+    "lon": 107.365
+  },
+  {
+    "id": "101300301",
+    "name": "柳州",
+    "province": "广西",
+    "pinyin": "liuzhou",
+    "initials": "lz",
+    "lat": 24.3255,
+    "lon": 109.4159
+  },
+  {
+    "id": "101300401",
+    "name": "来宾",
+    "province": "广西",
+    "pinyin": "laibin",
+    "initials": "lb",
+    "lat": 23.7503,
+    "lon": 109.2215
+  },
+  {
+    "id": "101300501",
+    "name": "桂林",
+    "province": "广西",
+    "pinyin": "guilin",
+    "initials": "gl",
+    "lat": 25.2736,
+    "lon": 110.2902
+  },
+  {
+    "id": "101300601",
+    "name": "梧州",
+    "province": "广西",
+    "pinyin": "wuzhou",
+    "initials": "wz",
+    "lat": 23.477,
+    "lon": 111.2792
+  },
+  {
+    "id": "101300701",
+    "name": "贺州",
+    "province": "广西",
+    "pinyin": "hezhou",
+    "initials": "hz",
+    "lat": 24.4036,
+    "lon": 111.5668
+  },
+  {
+    "id": "101300801",
+    "name": "贵港",
+    "province": "广西",
+    "pinyin": "guigang",
+    "initials": "gg",
+    "lat": 23.1115,
+    "lon": 109.5989
+  },
+  {
+    "id": "101300901",
+    "name": "玉林",
+    "province": "广西",
+    "pinyin": "yulin",
+    "initials": "yl",
+    "lat": 22.6545,
+    "lon": 110.181
+  },
+  {
+    "id": "101301001",
+    "name": "百色",
+    "province": "广西",
+    "pinyin": "baise",
+    "initials": "bs",
+    "lat": 23.9024,
+    "lon": 106.6183
+  },
+  {
+    "id": "101301101",
+    "name": "钦州",
+    "province": "广西",
+    "pinyin": "qinzhou",
+    "initials": "qz",
+    "lat": 21.981,
+    "lon": 108.6545
+  },
+  {
+    "id": "101301201",
+    "name": "河池",
+    "province": "广西",
+    "pinyin": "hechi",
+    "initials": "hc",
+    "lat": 24.6929,
+    "lon": 108.0853
+  },
+  {
+    "id": "101301301",
+    "name": "北海",
+    "province": "广西",
+    "pinyin": "beihai",
+    "initials": "bh",
+    "lat": 21.4813,
+    "lon": 109.1199
+  },
+  {
+    "id": "101301401",
+    "name": "防城港",
+    "province": "广西",
+    "pinyin": "fangchenggang",
+    "initials": "fcg",
+    "lat": 21.6869,
+    "lon": 108.3547
+  },
+  {
+    "id": "101310101",
+    "name": "海口",
+    "province": "海南",
+    "pinyin": "haikou",
+    "initials": "hk",
+    "lat": 20.044,
+    "lon": 110.1999
+  },
+  {
+    "id": "101310201",
+    "name": "三亚",
+    "province": "海南",
+    "pinyin": "sanya",
+    "initials": "sy",
+    "lat": 18.2528,
+    "lon": 109.5119
+  },
+  {
+    "id": "101310202",
+    "name": "东方",
+    "province": "海南",
+    "pinyin": "dongfang",
+    "initials": "df",
+    "lat": 19.0954,
+    "lon": 108.6518
+  },
+  {
+    "id": "101310203",
+    "name": "临高",
+    "province": "海南",
+    "pinyin": "lingao",
+    "initials": "lg",
+    "lat": 19.9083,
+    "lon": 109.6908
+  },
+  {
+    "id": "101310204",
+    "name": "澄迈",
+    "province": "海南",
+    "pinyin": "chengmai",
+    "initials": "cm",
+    "lat": 19.7371,
+    "lon": 110.0071
+  },
+  {
+    "id": "101310205",
+    "name": "儋州",
+    "province": "海南",
+    "pinyin": "danzhou",
+    "initials": "dz",
+    "lat": 19.5209,
+    "lon": 109.5809
+  },
+  {
+    "id": "101310206",
+    "name": "昌江",
+    "province": "海南",
+    "pinyin": "changjiang",
+    "initials": "cj",
+    "lat": 19.2966,
+    "lon": 109.0558
+  },
+  {
+    "id": "101310207",
+    "name": "白沙",
+    "province": "海南",
+    "pinyin": "baisha",
+    "initials": "bs",
+    "lat": 19.2248,
+    "lon": 109.4526
+  },
+  {
+    "id": "101310208",
+    "name": "琼中",
+    "province": "海南",
+    "pinyin": "qiongzhong",
+    "initials": "qz",
+    "lat": 19.0332,
+    "lon": 109.839
+  },
+  {
+    "id": "101310209",
+    "name": "定安",
+    "province": "海南",
+    "pinyin": "dingan",
+    "initials": "da",
+    "lat": 19.6849,
+    "lon": 110.3586
+  },
+  {
+    "id": "101310210",
+    "name": "屯昌",
+    "province": "海南",
+    "pinyin": "tunchang",
+    "initials": "tc",
+    "lat": 19.3516,
+    "lon": 110.1028
+  },
+  {
+    "id": "101310211",
+    "name": "琼海",
+    "province": "海南",
+    "pinyin": "qionghai",
+    "initials": "qh",
+    "lat": 19.2584,
+    "lon": 110.4746
+  },
+  {
+    "id": "101310212",
+    "name": "文昌",
+    "province": "海南",
+    "pinyin": "wenchang",
+    "initials": "wc",
+    "lat": 19.5438,
+    "lon": 110.7977
+  },
+  {
+    "id": "101310214",
+    "name": "保亭",
+    "province": "海南",
+    "pinyin": "baoting",
+    "initials": "bt",
+    "lat": 18.6363,
+    "lon": 109.7025
+  },
+  {
+    "id": "101310215",
+    "name": "万宁",
+    "province": "海南",
+    "pinyin": "wanning",
+    "initials": "wn",
+    "lat": 18.7952,
+    "lon": 110.3888
+  },
+  {
+    "id": "101310216",
+    "name": "陵水",
+    "province": "海南",
+    "pinyin": "lingshui",
+    "initials": "ls",
+    "lat": 18.506,
+    "lon": 110.0372
+  },
+  {
+    "id": "101310221",
+    "name": "乐东",
+    "province": "海南",
+    "pinyin": "ledong",
+    "initials": "ld",
+    "lat": 18.7498,
+    "lon": 109.1754
+  },
+  {
+    "id": "101310222",
+    "name": "五指山",
+    "province": "海南",
+    "pinyin": "wuzhishan",
+    "initials": "wzs",
+    "lat": 18.7751,
+    "lon": 109.5167
+  },
+  {
+    "id": "101320101",
+    "name": "香港",
+    "province": "香港",
+    "pinyin": "xianggang",
+    "initials": "xg",
+    "lat": 22.3193,
+    "lon": 114.1694,
+    "aliases": "hongkong hk"
+  },
+  {
+    "id": "101320102",
+    "name": "九龙",
+    "province": "香港",
+    "pinyin": "jiulong",
+    "initials": "jl",
+    "lat": 22.3167,
+    "lon": 114.1833
+  },
+  {
+    "id": "101320103",
+    "name": "新界",
+    "province": "香港",
+    "pinyin": "xinjie",
+    "initials": "xj",
+    "lat": 22.4,
+    "lon": 114.1333
+  },
+  {
+    "id": "101330101",
+    "name": "澳门",
+    "province": "澳门",
+    "pinyin": "aomen",
+    "initials": "am",
+    "lat": 22.1987,
+    "lon": 113.5439,
+    "aliases": "macau macao"
+  },
+  {
+    "id": "101340101",
+    "name": "台北",
+    "province": "台湾",
+    "pinyin": "taibei",
+    "initials": "tb",
+    "lat": 25.033,
+    "lon": 121.5654,
+    "aliases": "taipei"
+  },
+  {
+    "id": "101340102",
+    "name": "桃园",
+    "province": "台湾",
+    "pinyin": "taoyuan",
+    "initials": "ty",
+    "lat": 24.9936,
+    "lon": 121.301
+  },
+  {
+    "id": "101340103",
+    "name": "新竹",
+    "province": "台湾",
+    "pinyin": "xinzhu",
+    "initials": "xz",
+    "lat": 24.8138,
+    "lon": 120.9675
+  },
+  {
+    "id": "101340104",
+    "name": "宜兰",
+    "province": "台湾",
+    "pinyin": "yilan",
+    "initials": "yl",
+    "lat": 24.757,
+    "lon": 121.753
+  },
+  {
+    "id": "101340201",
+    "name": "高雄",
+    "province": "台湾",
+    "pinyin": "gaoxiong",
+    "initials": "gx",
+    "lat": 22.6273,
+    "lon": 120.3014
+  },
+  {
+    "id": "101340202",
+    "name": "台南",
+    "province": "台湾",
+    "pinyin": "tainan",
+    "initials": "tn",
+    "lat": 22.9997,
+    "lon": 120.227
+  },
+  {
+    "id": "101340203",
+    "name": "嘉义",
+    "province": "台湾",
+    "pinyin": "jiayi",
+    "initials": "jy",
+    "lat": 23.4801,
+    "lon": 120.4491
+  },
+  {
+    "id": "101340401",
+    "name": "台中",
+    "province": "台湾",
+    "pinyin": "taizhong",
+    "initials": "tz",
+    "lat": 24.1477,
+    "lon": 120.6736
+  },
+  {
+    "id": "101340402",
+    "name": "花莲",
+    "province": "台湾",
+    "pinyin": "hualian",
+    "initials": "hl",
+    "lat": 23.9872,
+    "lon": 121.6016
+  }
+]

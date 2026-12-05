@@ -1,0 +1,197 @@
+package api
+
+import (
+	"html/template"
+)
+
+type submitPageData struct {
+	Name            string
+	URL             string
+	AutoApprove     bool
+	RequirePassword bool
+}
+
+var submitPageTmpl = template.Must(template.New("submit").Parse(`<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>提交自定义搜索引擎 - SearchLite</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f6f8fa;
+      --card: #ffffff;
+      --fg: #1f2328;
+      --muted: #656d76;
+      --border: #d0d7de;
+      --accent: #0969da;
+      --accent-hover: #0550ae;
+      --ok-bg: #dafbe1;
+      --ok-fg: #116329;
+      --err-bg: #ffebe9;
+      --err-fg: #cf222e;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0d1117;
+        --card: #161b22;
+        --fg: #e6edf3;
+        --muted: #8b949e;
+        --border: #30363d;
+        --accent: #2f81f7;
+        --accent-hover: #58a6ff;
+        --ok-bg: #12261e;
+        --ok-fg: #3fb950;
+        --err-bg: #2c1517;
+        --err-fg: #f85149;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+    }
+    .card {
+      max-width: 520px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+    }
+    h1 { font-size: 20px; margin: 0 0 8px; }
+    .sub { font-size: 13px; color: var(--muted); margin: 0 0 20px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin: 14px 0 6px; }
+    input[type="text"], input[type="url"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 15px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: transparent;
+      color: var(--fg);
+    }
+    .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 11px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      background: var(--accent);
+      color: #fff;
+      cursor: pointer;
+    }
+    button:hover { background: var(--accent-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .msg {
+      display: none;
+      margin-top: 16px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .msg.ok { display: block; background: var(--ok-bg); color: var(--ok-fg); }
+    .msg.err { display: block; background: var(--err-bg); color: var(--err-fg); }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>提交搜索引擎</h1>
+    <p class="sub">
+      将自定义搜索引擎分享到自托管的搜索 Lite 引擎库。{{if .AutoApprove}}提交后立即生效。{{else}}提交后需管理员审核通过。{{end}}
+    </p>
+    <form id="submit-form" method="post" action="/api/v1/search-providers">
+      <label for="name">引擎名称</label>
+      <input id="name" name="name" type="text" required maxlength="64" placeholder="例如：知乎" value="{{.Name}}" />
+
+      <label for="url">搜索 URL（使用 %s 表示关键词）</label>
+      <input id="url" name="url" type="url" required maxlength="1024" placeholder="https://www.zhihu.com/search?type=content&amp;q=%s" value="{{.URL}}" />
+      <div class="hint">必须以 http:// 或 https:// 开头，且包含 %s 占位符。</div>
+
+      <label for="aliases">拼音或别名（可选，空格分隔）</label>
+      <input id="aliases" name="aliases" type="text" maxlength="256" placeholder="例如：zhihu zh" />
+      {{if .RequirePassword}}
+      <label for="server-password">访问密码</label>
+      <input id="server-password" name="serverPassword" type="password" required autocomplete="current-password" placeholder="请输入服务端访问密码" />
+      <div class="hint">当前后端已开启访问密码保护，提交时通过请求头验证。</div>
+      {{end}}
+      <button id="submit-btn" type="submit">提交</button>
+    </form>
+    <div id="status" class="msg" role="status"></div>
+  </main>
+  <script>
+    (function () {
+      var form = document.getElementById('submit-form');
+      var btn = document.getElementById('submit-btn');
+      var statusEl = document.getElementById('status');
+      var passwordInput = document.getElementById('server-password');
+
+      function show(ok, text) {
+        statusEl.className = 'msg ' + (ok ? 'ok' : 'err');
+        statusEl.textContent = text;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+        if (passwordInput) {
+          var pw = passwordInput.value.trim();
+          if (!pw) {
+            show(false, '访问密码错误或未填写');
+            passwordInput.focus();
+            return;
+          }
+          headers['X-Server-Password'] = pw;
+        }
+        btn.disabled = true;
+        show(true, '正在提交...');
+        var payload = {
+          name: document.getElementById('name').value.trim(),
+          url: document.getElementById('url').value.trim(),
+          aliases: document.getElementById('aliases').value.trim()
+        };
+        fetch('/api/v1/search-providers', {
+          method: 'POST',
+          headers: headers,
+          body: JSON.stringify(payload)
+        })
+          .then(function (resp) {
+            return resp.json().catch(function () { return {}; }).then(function (data) {
+              return { ok: resp.ok, status: resp.status, data: data };
+            });
+          })
+          .then(function (res) {
+            if (res.ok) {
+              if (res.data.status === 'pending') {
+                show(true, '提交成功，等待管理员审核。');
+              } else {
+                show(true, '提交成功，已收录到搜索引擎库！');
+              }
+            } else if (res.status === 401) {
+              show(false, '访问密码错误或未填写');
+              if (passwordInput) passwordInput.focus();
+            } else {
+              show(false, (res.data && res.data.error) ? ('提交失败：' + res.data.error) : ('提交失败 (HTTP ' + res.status + ')'));
+            }
+          })
+          .catch(function (err) {
+            show(false, '网络错误：' + err.message);
+          })
+          .finally(function () {
+            btn.disabled = false;
+          });
+      });
+    })();
+  </script>
+</body>
+</html>
+`))

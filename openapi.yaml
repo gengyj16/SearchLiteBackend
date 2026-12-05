@@ -1,0 +1,392 @@
+openapi: 3.1.0
+info:
+  title: SearchLite Companion Backend API
+  version: 1.0.0
+  description: >
+    Self-hostable open-source companion backend for SearchLite (搜索 Lite) Android client.
+    Provides clean /api/v1 REST endpoints, a web submission form at /submit,
+    100% HTTPS open-data weather (Open-Meteo Forecast + Air Quality with MET Norway fallback),
+    and optional SERVER_PASSWORD protection.
+servers:
+  - url: http://localhost:8080
+    description: Local server
+paths:
+  /healthz:
+    get:
+      summary: Health check
+      description: Protected by SERVER_PASSWORD when configured. Also supports HEAD.
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, version]
+                properties:
+                  status: { type: string, example: ok }
+                  service: { type: string, example: searchlite-backend }
+                  version: { type: string, example: 1.0.0 }
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+
+  /api/v1/search-providers:
+    get:
+      summary: Search custom search engines
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      parameters:
+        - name: key
+          in: query
+          schema: { type: string }
+          description: Search keyword (name, pinyin, initials, alias, or URL substring)
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, maximum: 100 }
+      responses:
+        "200":
+          description: Matching approved search providers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CustomerSearchProvider"
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+    post:
+      summary: Submit a new custom search engine
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SubmitSearchProvider"
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: "#/components/schemas/SubmitSearchProvider"
+      responses:
+        "201":
+          description: Created and approved (AUTO_APPROVE=true)
+        "202":
+          description: Accepted and pending moderation (AUTO_APPROVE=false)
+        "400":
+          description: Validation error
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+        "409":
+          description: Duplicate provider
+        "429":
+          description: Rate limit exceeded
+
+  /submit:
+    get:
+      summary: Pre-filled HTML search engine submission page
+      description: >
+        Always returns 200 OK (Cache-Control: no-store) so Android Custom Tabs can open it
+        without embedding secrets in URLs. Accepts standard UTF-8 query parameters name and url.
+        When SERVER_PASSWORD is set, renders a password input and submits via X-Server-Password header.
+      parameters:
+        - name: name
+          in: query
+          schema: { type: string }
+          description: Engine name (standard UTF-8 query parameter)
+        - name: url
+          in: query
+          schema: { type: string }
+          description: Search URL template containing %s (standard UTF-8 query parameter)
+      responses:
+        "200":
+          description: Responsive HTML submission form
+          content:
+            text/html:
+              schema: { type: string }
+
+  /api/v1/admin/search-providers:
+    get:
+      summary: List all search providers including pending (admin)
+      description: Exclusively gated by ADMIN_TOKEN (isolated from SERVER_PASSWORD).
+      security:
+        - BearerAuth: []
+        - AdminTokenHeader: []
+      parameters:
+        - name: status
+          in: query
+          schema:
+            type: string
+            enum: [all, approved, pending]
+            default: all
+      responses:
+        "200":
+          description: Provider list
+        "401":
+          description: Unauthorized (invalid or missing ADMIN_TOKEN)
+        "503":
+          description: Admin API disabled (ADMIN_TOKEN unset)
+    post:
+      summary: Create an approved provider or approve an existing pending provider (admin)
+      description: Exclusively gated by ADMIN_TOKEN (isolated from SERVER_PASSWORD).
+      security:
+        - BearerAuth: []
+        - AdminTokenHeader: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: { type: integer, description: "If set, approve existing provider ID" }
+                action: { type: string, enum: [approve] }
+                name: { type: string }
+                url: { type: string }
+                aliases: { type: string }
+                isSafe: { type: integer, enum: [0, 1] }
+      responses:
+        "200":
+          description: Existing provider approved
+        "201":
+          description: New provider created
+        "401":
+          description: Unauthorized (invalid or missing ADMIN_TOKEN)
+        "503":
+          description: Admin API disabled (ADMIN_TOKEN unset)
+    delete:
+      summary: Delete a provider by query parameter id (admin)
+      description: Exclusively gated by ADMIN_TOKEN (isolated from SERVER_PASSWORD).
+      security:
+        - BearerAuth: []
+        - AdminTokenHeader: []
+      parameters:
+        - name: id
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /api/v1/admin/search-providers/{id}:
+    delete:
+      summary: Delete a provider by path ID (admin)
+      security:
+        - BearerAuth: []
+        - AdminTokenHeader: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Deleted
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /api/v1/admin/search-providers/{id}/approve:
+    post:
+      summary: Approve a pending provider by path ID (admin)
+      security:
+        - BearerAuth: []
+        - AdminTokenHeader: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: Approved
+        "401":
+          description: Unauthorized
+        "404":
+          description: Not found
+
+  /api/v1/cities:
+    get:
+      summary: Search China cities
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      parameters:
+        - name: key
+          in: query
+          required: true
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, maximum: 100 }
+      responses:
+        "200":
+          description: Matching cities ordered by relevance (exact match first)
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CityV2"
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+
+  /api/v1/weather:
+    get:
+      summary: Get weather by city name, pinyin, or ID
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      parameters:
+        - name: key
+          in: query
+          required: true
+          schema: { type: string }
+          description: Chinese city name, pinyin, or 9-digit/CN-prefixed weather ID
+      responses:
+        "200":
+          description: WeatherV2 payload (or {"status":-1} on unknown city / upstream failure with no stale cache)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherV2"
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+
+  /api/v1/weather/{cityId}:
+    get:
+      summary: Get weather by 9-digit China Weather ID
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      parameters:
+        - name: cityId
+          in: path
+          required: true
+          schema: { type: string, example: "101010100" }
+      responses:
+        "200":
+          description: WeatherV2 payload (or {"status":-1})
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/WeatherV2"
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+
+components:
+  securitySchemes:
+    ServerPasswordHeader:
+      type: apiKey
+      in: header
+      name: X-Server-Password
+      description: Optional shared server password when SERVER_PASSWORD is set
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: Bearer token (SERVER_PASSWORD on public routes; ADMIN_TOKEN on /api/v1/admin/*)
+    AdminTokenHeader:
+      type: apiKey
+      in: header
+      name: X-Admin-Token
+      description: Admin token exclusively for /api/v1/admin/* endpoints
+  responses:
+    ServerPasswordUnauthorized:
+      description: Missing or invalid SERVER_PASSWORD
+      headers:
+        WWW-Authenticate:
+          schema:
+            type: string
+            example: 'Bearer realm="searchlite-backend"'
+        Cache-Control:
+          schema:
+            type: string
+            example: no-store
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error:
+                type: string
+                example: invalid or missing server password
+  schemas:
+    CustomerSearchProvider:
+      type: object
+      required: [name, url, isSafe]
+      properties:
+        name: { type: string, example: "知乎" }
+        url: { type: string, example: "https://www.zhihu.com/search?type=content&q=%s" }
+        isSafe: { type: integer, enum: [0, 1], example: 1 }
+    SubmitSearchProvider:
+      type: object
+      required: [name, url]
+      properties:
+        name: { type: string, maxLength: 64 }
+        url: { type: string, maxLength: 1024, description: "Must start with http(s):// and contain %s" }
+        aliases: { type: string, maxLength: 256 }
+        isSafe: { type: integer, enum: [0, 1], default: 1 }
+    CityV2:
+      type: object
+      required: [id, name]
+      properties:
+        id: { type: string, example: "CN101010100" }
+        name: { type: string, example: "北京" }
+    WeatherV2:
+      type: object
+      properties:
+        status: { type: integer, description: "0 on success, -1 on error" }
+        city: { type: string, example: "北京" }
+        cityid: { type: string, example: "101010100" }
+        provinceName: { type: string, example: "北京" }
+        realtime:
+          type: object
+          properties:
+            weather: { type: string, example: "多云" }
+            temp: { type: string, example: "22" }
+            sendibleTemp: { type: string, example: "21" }
+            sD: { type: string, example: "45" }
+            wD: { type: string, example: "东北风" }
+            wS: { type: string, example: "2级" }
+            time: { type: string, example: "2026-12-04 14:00:00" }
+        pm25:
+          type: object
+          properties:
+            aqi: { type: string, example: "58", description: "US AQI integer string, or '--' if air quality is unavailable" }
+            quality: { type: string, example: "良", description: "Chinese AQI tier (优/良/轻度污染/中度污染/重度污染/严重污染) or empty string when unavailable" }
+            level: { type: string, example: "2" }
+            pm25: { type: string, example: "18" }
+            pm10: { type: string, example: "32" }
+            co: { type: string, example: "420" }
+            no2: { type: string, example: "24" }
+            so2: { type: string, example: "8" }
+            o3: { type: string, example: "65" }
+            upDateTime: { type: string, example: "2026-12-04 14:00:00" }
+        weathers:
+          type: array
+          items:
+            type: object
+            properties:
+              date: { type: string, example: "2026-12-04" }
+              week: { type: string, example: "星期五" }
+              weather: { type: string, example: "晴" }
+              temp_day_c: { type: string, example: "22" }
+              temp_night_c: { type: string, example: "10" }
+              wd: { type: string, example: "东风" }
+              ws: { type: string, example: "2级" }

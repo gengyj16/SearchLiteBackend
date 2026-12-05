@@ -1,0 +1,308 @@
+[
+  {
+    "name": "百度",
+    "url": "https://m.baidu.com/s?word=%s",
+    "aliases": "baidu bd 百度搜索 search",
+    "isSafe": 1
+  },
+  {
+    "name": "Google",
+    "url": "https://www.google.com/search?q=%s",
+    "aliases": "google gg 谷歌 搜索 search",
+    "isSafe": 1
+  },
+  {
+    "name": "Bing",
+    "url": "https://www.bing.com/search?q=%s",
+    "aliases": "bing by 必应 搜索 search",
+    "isSafe": 1
+  },
+  {
+    "name": "DuckDuckGo",
+    "url": "https://duckduckgo.com/?q=%s",
+    "aliases": "duckduckgo ddg 鸭鸭搜索 隐私搜索",
+    "isSafe": 1
+  },
+  {
+    "name": "Brave Search",
+    "url": "https://search.brave.com/search?q=%s",
+    "aliases": "brave bs 勇敢搜索 隐私搜索",
+    "isSafe": 1
+  },
+  {
+    "name": "夸克",
+    "url": "https://quark.sm.cn/s?q=%s",
+    "aliases": "quark kk sm 神马搜索 shenma",
+    "isSafe": 1
+  },
+  {
+    "name": "知乎",
+    "url": "https://www.zhihu.com/search?type=content&q=%s",
+    "aliases": "zhihu zh 问答 qa",
+    "isSafe": 1
+  },
+  {
+    "name": "维基百科",
+    "url": "https://zh.wikipedia.org/wiki/Special:Search?search=%s",
+    "aliases": "wikipedia wiki wj 维基 百科",
+    "isSafe": 1
+  },
+  {
+    "name": "Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Special:Search?search=%s",
+    "aliases": "wikipedia enwiki wiki 英文维基",
+    "isSafe": 1
+  },
+  {
+    "name": "百度百科",
+    "url": "https://baike.baidu.com/item/%s",
+    "aliases": "baidubaike bdbk bk 百科",
+    "isSafe": 1
+  },
+  {
+    "name": "Google Scholar",
+    "url": "https://scholar.google.com/scholar?q=%s",
+    "aliases": "scholar 学术 论文 paper",
+    "isSafe": 1
+  },
+  {
+    "name": "arXiv",
+    "url": "https://arxiv.org/search/?query=%s&searchtype=all",
+    "aliases": "arxiv 论文 预印本 paper",
+    "isSafe": 1
+  },
+  {
+    "name": "WolframAlpha",
+    "url": "https://www.wolframalpha.com/input?i=%s",
+    "aliases": "wolfram wa 数学 计算 公式",
+    "isSafe": 1
+  },
+  {
+    "name": "GitHub",
+    "url": "https://github.com/search?q=%s",
+    "aliases": "github gh 开源 代码 code git",
+    "isSafe": 1
+  },
+  {
+    "name": "Gitee",
+    "url": "https://so.gitee.com/?q=%s",
+    "aliases": "gitee my 码云 开源 代码",
+    "isSafe": 1
+  },
+  {
+    "name": "MDN Web Docs",
+    "url": "https://developer.mozilla.org/zh-CN/search?q=%s",
+    "aliases": "mdn mozilla js css html 前端 文档",
+    "isSafe": 1
+  },
+  {
+    "name": "Stack Overflow",
+    "url": "https://stackoverflow.com/search?q=%s",
+    "aliases": "stackoverflow so 编程 问答 dev",
+    "isSafe": 1
+  },
+  {
+    "name": "掘金",
+    "url": "https://juejin.cn/search?query=%s",
+    "aliases": "juejin jj 稀土掘金 技术 博客",
+    "isSafe": 1
+  },
+  {
+    "name": "Hacker News",
+    "url": "https://hn.algolia.com/?q=%s",
+    "aliases": "hackernews hn yc 科技 新闻",
+    "isSafe": 1
+  },
+  {
+    "name": "npm",
+    "url": "https://www.npmjs.com/search?q=%s",
+    "aliases": "npm node js package",
+    "isSafe": 1
+  },
+  {
+    "name": "PyPI",
+    "url": "https://pypi.org/search/?q=%s",
+    "aliases": "pypi python pip package",
+    "isSafe": 1
+  },
+  {
+    "name": "pkg.go.dev",
+    "url": "https://pkg.go.dev/search?q=%s",
+    "aliases": "golang go pkg docs",
+    "isSafe": 1
+  },
+  {
+    "name": "Maven Central",
+    "url": "https://central.sonatype.com/search?q=%s",
+    "aliases": "maven mvn java gradle android",
+    "isSafe": 1
+  },
+  {
+    "name": "Docker Hub",
+    "url": "https://hub.docker.com/search?q=%s",
+    "aliases": "docker hub container 镜像",
+    "isSafe": 1
+  },
+  {
+    "name": "Hugging Face",
+    "url": "https://huggingface.co/search/full-text?q=%s",
+    "aliases": "huggingface hf ai llm 模型",
+    "isSafe": 1
+  },
+  {
+    "name": "Bilibili",
+    "url": "https://search.bilibili.com/all?keyword=%s",
+    "aliases": "bilibili blbl bz b站 哔哩哔哩 视频",
+    "isSafe": 1
+  },
+  {
+    "name": "YouTube",
+    "url": "https://www.youtube.com/results?search_query=%s",
+    "aliases": "youtube yt ytb 油管 视频 video",
+    "isSafe": 1
+  },
+  {
+    "name": "抖音",
+    "url": "https://www.douyin.com/search/%s",
+    "aliases": "douyin dy 短视频",
+    "isSafe": 1
+  },
+  {
+    "name": "豆瓣",
+    "url": "https://www.douban.com/search?q=%s",
+    "aliases": "douban db 电影 读书 音乐 影评 书评",
+    "isSafe": 1
+  },
+  {
+    "name": "IMDb",
+    "url": "https://www.imdb.com/find/?q=%s",
+    "aliases": "imdb 电影 影视 movie",
+    "isSafe": 1
+  },
+  {
+    "name": "少数派",
+    "url": "https://sspai.com/search/post/%s",
+    "aliases": "sspai ssp 效率 数码 应用",
+    "isSafe": 1
+  },
+  {
+    "name": "Reddit",
+    "url": "https://www.reddit.com/search/?q=%s",
+    "aliases": "reddit rd 社区 论坛",
+    "isSafe": 1
+  },
+  {
+    "name": "微信读书",
+    "url": "https://weread.qq.com/web/search/books?keyword=%s",
+    "aliases": "weread wxds 读书 电子书",
+    "isSafe": 1
+  },
+  {
+    "name": "网易云音乐",
+    "url": "https://music.163.com/#/search/m/?s=%s",
+    "aliases": "wangyiyun wyy 163music 音乐 歌单",
+    "isSafe": 1
+  },
+  {
+    "name": "Spotify",
+    "url": "https://open.spotify.com/search/%s",
+    "aliases": "spotify sp 音乐 music",
+    "isSafe": 1
+  },
+  {
+    "name": "淘宝",
+    "url": "https://s.taobao.com/search?q=%s",
+    "aliases": "taobao tb 购物 网购 shopping",
+    "isSafe": 1
+  },
+  {
+    "name": "京东",
+    "url": "https://search.jd.com/Search?keyword=%s",
+    "aliases": "jingdong jd 购物 网购",
+    "isSafe": 1
+  },
+  {
+    "name": "什么值得买",
+    "url": "https://search.smzdm.com/?s=%s",
+    "aliases": "smzdm zdm 值得买 好价 购物",
+    "isSafe": 1
+  },
+  {
+    "name": "Amazon",
+    "url": "https://www.amazon.com/s?k=%s",
+    "aliases": "amazon amz ymx 亚马逊 海淘",
+    "isSafe": 1
+  },
+  {
+    "name": "小红书",
+    "url": "https://www.xiaohongshu.com/search_result/?keyword=%s",
+    "aliases": "xiaohongshu xhs rednote 笔记 攻略",
+    "isSafe": 1
+  },
+  {
+    "name": "有道词典",
+    "url": "https://m.youdao.com/dict?le=eng&q=%s",
+    "aliases": "youdao yd 翻译 词典 dict",
+    "isSafe": 1
+  },
+  {
+    "name": "必应词典",
+    "url": "https://cn.bing.com/dict/search?q=%s",
+    "aliases": "bingdict bycd 翻译 词典",
+    "isSafe": 1
+  },
+  {
+    "name": "金山词霸",
+    "url": "https://www.iciba.com/word?w=%s",
+    "aliases": "iciba jscb 词霸 翻译 词典",
+    "isSafe": 1
+  },
+  {
+    "name": "DeepL",
+    "url": "https://www.deepl.com/en/translator#auto/zh/%s",
+    "aliases": "deepl dl 翻译 translate",
+    "isSafe": 1
+  },
+  {
+    "name": "Google 翻译",
+    "url": "https://translate.google.com/?sl=auto&tl=zh-CN&text=%s&op=translate",
+    "aliases": "googletranslate ggfy 谷歌翻译",
+    "isSafe": 1
+  },
+  {
+    "name": "汉典",
+    "url": "https://zdic.net/hans/%s",
+    "aliases": "zdic hd 汉语 字典 成语",
+    "isSafe": 1
+  },
+  {
+    "name": "高德地图",
+    "url": "https://www.amap.com/search?query=%s",
+    "aliases": "amap gaode gd 地图 导航 map",
+    "isSafe": 1
+  },
+  {
+    "name": "Google Maps",
+    "url": "https://www.google.com/maps/search/%s",
+    "aliases": "googlemaps ggdt 谷歌地图",
+    "isSafe": 1
+  },
+  {
+    "name": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/search?query=%s",
+    "aliases": "osm openstreetmap 开源地图 map",
+    "isSafe": 1
+  },
+  {
+    "name": "Google Play",
+    "url": "https://play.google.com/store/search?q=%s&c=apps",
+    "aliases": "googleplay play gp 应用商店 app",
+    "isSafe": 1
+  },
+  {
+    "name": "F-Droid",
+    "url": "https://search.f-droid.org/?q=%s",
+    "aliases": "fdroid fd 开源应用 android",
+    "isSafe": 1
+  }
+]

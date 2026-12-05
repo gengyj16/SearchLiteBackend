@@ -1,0 +1,25 @@
+services:
+  searchlite-backend:
+    build: .
+    container_name: searchlite-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      ADDR: ":8080"
+      DB_PATH: "/data/searchlite.db"
+      AUTO_APPROVE: "${AUTO_APPROVE:-true}"
+      SERVER_PASSWORD: "${SERVER_PASSWORD:-}"
+      ADMIN_TOKEN: "${ADMIN_TOKEN:-}"
+      WEATHER_CACHE_TTL: "${WEATHER_CACHE_TTL:-30m}"
+      WEATHER_UPSTREAM_TIMEOUT: "${WEATHER_UPSTREAM_TIMEOUT:-5s}"
+      OPEN_METEO_URL: "${OPEN_METEO_URL:-https://api.open-meteo.com/v1/forecast}"
+      OPEN_METEO_AQ_URL: "${OPEN_METEO_AQ_URL:-https://air-quality-api.open-meteo.com/v1/air-quality}"
+      MET_NORWAY_URL: "${MET_NORWAY_URL:-https://api.met.no/weatherapi/locationforecast/2.0/compact}"
+      WEATHER_USER_AGENT: "${WEATHER_USER_AGENT:-SearchLiteBackend/1.0 (+https://github.com/gengyj16/SearchLiteBackend)}"
+      SUBMIT_RATE_LIMIT_PER_MIN: "${SUBMIT_RATE_LIMIT_PER_MIN:-10}"
+    volumes:
+      - searchlite_data:/data
+
+volumes:
+  searchlite_data:
