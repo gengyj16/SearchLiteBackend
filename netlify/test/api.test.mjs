@@ -2,6 +2,15 @@ import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { createHandler } from "../lib/app.mjs";
 import { DEFAULTS, loadConfig, parseDurationMs } from "../lib/config.mjs";
+import {
+  extractDomainCandidate,
+  extractHtmlFormSearchProvider,
+  extractJsonLdSearchProvider,
+  isPrivateOrReservedIP,
+  isSafePublicUrl,
+  parseOpenSearchXml,
+  SiteDiscoveryService,
+} from "../lib/discover.mjs";
 import { MemoryKV, SearchLiteStore } from "../lib/store.mjs";
 import { aqiToChineseQuality, metSymbolToZh } from "../lib/weather.mjs";
 import apiFunction, { config as fnConfig } from "../functions/api.mjs";
@@ -274,10 +283,12 @@ function makeEnv(configOverrides = {}) {
 
   const handler = createHandler({
     store,
+    discoverKV: new MemoryKV(),
     fetchImpl,
     now: () => nowMs,
     config: {
       autoApprove: true,
+      autoDiscover: false,
       serverPassword: "",
       adminToken: "secret-admin-token",
       weatherCacheTTLMs: 30 * 60 * 1000,
@@ -330,7 +341,7 @@ describe("SearchLite Netlify Function Adapter", () => {
     assert.deepEqual(await resp.json(), {
       status: "ok",
       service: "searchlite-backend",
-      version: "1.0.0",
+      version: "1.1.0",
     });
   });
 
@@ -369,7 +380,7 @@ describe("SearchLite Netlify Function Adapter", () => {
     );
     assert.equal(
       cfg.weatherUserAgent,
-      "SearchLiteBackend/1.0 (+https://github.com/gengyj16/SearchLiteBackend)",
+      "SearchLiteBackend/1.1 (+https://github.com/gengyj16/SearchLiteBackend)",
     );
   });
 
@@ -718,7 +729,7 @@ describe("SearchLite Netlify Function Adapter", () => {
     assert.equal(w4.weathers[5].weather, "小雪");
     assert.equal(w4.weathers[6].weather, "大雪");
     assert.equal(env.getMetHits(), 1);
-    assert.ok(env.getLastMetUserAgent().includes("SearchLiteBackend/1.0"));
+    assert.ok(env.getLastMetUserAgent().includes("SearchLiteBackend/1.1"));
     for (const day of w4.weathers) {
       assert.ok(!day.temp_day_c.includes("°"));
       assert.ok(!day.temp_night_c.includes("°"));
@@ -901,5 +912,195 @@ describe("SearchLite Netlify Function Adapter", () => {
       headers: { authorization: `Bearer ${adminTok}` },
     });
     assert.equal(healthWithAdmin.status, 401);
+  });
+
+  it("enforces SSRF checks and parses OpenSearch, JSON-LD, and HTML form search templates", () => {
+    for (const ip of [
+      "127.0.0.1",
+      "10.0.0.1",
+      "172.16.0.1",
+      "192.168.1.10",
+      "169.254.169.254",
+      "100.64.0.1",
+      "::1",
+      "fc00::1",
+      "fe80::1",
+      "::ffff:127.0.0.1",
+    ]) {
+      assert.equal(isPrivateOrReservedIP(ip), true, `expected ${ip} blocked`);
+    }
+    assert.equal(isPrivateOrReservedIP("1.1.1.1"), false);
+
+    assert.equal(isSafePublicUrl("http://127.0.0.1/"), false);
+    assert.equal(isSafePublicUrl("http://localhost/"), false);
+    assert.equal(isSafePublicUrl("https://foo.local/"), false);
+    assert.equal(isSafePublicUrl("https://example.onion/"), false);
+    assert.equal(isSafePublicUrl("https://example.com:8443/"), false);
+    assert.equal(isSafePublicUrl("https://archlinux.org/"), true);
+
+    assert.deepEqual(extractDomainCandidate("archlinux.org"), {
+      host: "archlinux.org",
+      url: "https://archlinux.org/",
+    });
+    assert.equal(extractDomainCandidate("Arch Linux"), null);
+    assert.equal(extractDomainCandidate("localhost"), null);
+
+    const os = parseOpenSearchXml(
+      `<OpenSearchDescription>
+        <ShortName>Arch Packages</ShortName>
+        <Url type="text/html" template="https://archlinux.org/packages/?q={searchTerms}&amp;lang={language?}"/>
+      </OpenSearchDescription>`,
+      "https://archlinux.org/opensearch.xml",
+    );
+    assert.equal(os?.name, "Arch Packages");
+    assert.equal(os?.url, "https://archlinux.org/packages/?q=%s");
+    assert.equal(os?.source, "opensearch");
+
+    const jld = extractJsonLdSearchProvider(
+      `<script type="application/ld+json">{"@type":"WebSite","name":"DocsSite","potentialAction":{"@type":"SearchAction","target":{"urlTemplate":"https://docs.example.org/search?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>`,
+      "https://docs.example.org/",
+    );
+    assert.equal(jld?.name, "DocsSite");
+    assert.equal(jld?.url, "https://docs.example.org/search?q=%s");
+    assert.equal(jld?.source, "jsonld");
+
+    const form = extractHtmlFormSearchProvider(
+      `<form role="search" action="/search" method="get">
+        <input type="hidden" name="cat" value="docs">
+        <input type="hidden" name="csrf_token" value="secret">
+        <input type="search" name="q">
+      </form>`,
+      "https://forum.example.org/",
+      "Sample Forum",
+    );
+    assert.equal(form?.name, "Sample Forum");
+    assert.equal(form?.source, "form");
+    assert.ok(form?.url.includes("q=%s"));
+    assert.ok(form?.url.includes("cat=docs"));
+    assert.ok(!form?.url.includes("csrf_token"));
+  });
+
+  it("auto-discovers site search via domain and Wikidata keyword and caches results", async () => {
+    let siteHits = 0;
+    const mockFetch = async (urlStr) => {
+      const u = String(urlStr);
+      if (u.startsWith("https://wikidata.example.org/")) {
+        if (u.includes("wbsearchentities")) {
+          return new Response(JSON.stringify({ search: [{ id: "Q777" }] }), {
+            status: 200,
+            headers: { "content-type": "application/json" },
+          });
+        }
+        return new Response(
+          JSON.stringify({
+            entities: {
+              Q777: {
+                labels: { en: { value: "ArchWiki" } },
+                claims: {
+                  P856: [
+                    {
+                      mainsnak: {
+                        datavalue: { value: "https://wiki.arch.example.org/" },
+                      },
+                    },
+                  ],
+                },
+              },
+            },
+          }),
+          { status: 200, headers: { "content-type": "application/json" } },
+        );
+      }
+      if (u === "https://wiki.arch.example.org/") {
+        siteHits++;
+        return new Response(
+          `<html><head><title>ArchWiki</title><link rel="search" type="application/opensearchdescription+xml" href="/osd.xml"></head></html>`,
+          { status: 200, headers: { "content-type": "text/html" } },
+        );
+      }
+      if (u === "https://wiki.arch.example.org/osd.xml") {
+        siteHits++;
+        return new Response(
+          `<OpenSearchDescription><ShortName>ArchWiki</ShortName><Url type="text/html" template="/index.php?search={searchTerms}"/></OpenSearchDescription>`,
+          {
+            status: 200,
+            headers: { "content-type": "application/opensearchdescription+xml" },
+          },
+        );
+      }
+      return new Response("not found", { status: 404 });
+    };
+
+    const discover = new SiteDiscoveryService({
+      cacheKV: new MemoryKV(),
+      fetchImpl: mockFetch,
+      wikidataApiURL: "https://wikidata.example.org/w/api.php",
+      skipDnsCheck: true,
+    });
+    const handler = createHandler({
+      store: new SearchLiteStore({
+        providersKV: new MemoryKV(),
+        weatherKV: new MemoryKV(),
+      }),
+      discover,
+      fetchImpl: mockFetch,
+      config: {
+        autoApprove: true,
+        autoDiscover: true,
+        serverPassword: "pw-discover",
+        adminToken: "adm",
+      },
+    });
+
+    // Requires password when SERVER_PASSWORD is configured
+    const unauth = await handler(
+      new Request("https://searchlite.test/api/v1/search-providers/discover?key=ArchWiki"),
+      {},
+    );
+    assert.equal(unauth.status, 401);
+
+    // Keyword discovery via /discover
+    const d1 = await handler(
+      new Request("https://searchlite.test/api/v1/search-providers/discover?key=ArchWiki", {
+        headers: { "x-server-password": "pw-discover" },
+      }),
+      {},
+    );
+    assert.equal(d1.status, 200);
+    const body1 = await d1.json();
+    assert.equal(body1.cached, false);
+    assert.equal(body1.providers.length, 1);
+    assert.equal(body1.providers[0].name, "ArchWiki");
+    assert.equal(body1.providers[0].url, "https://wiki.arch.example.org/index.php?search=%s");
+    assert.equal(body1.providers[0].source, "opensearch");
+
+    const hitsAfterFirst = siteHits;
+
+    // Seamless auto-discovery inside GET /api/v1/search-providers hits cache cleanly
+    const spResp = await handler(
+      new Request("https://searchlite.test/api/v1/search-providers?key=ArchWiki", {
+        headers: { "x-server-password": "pw-discover" },
+      }),
+      {},
+    );
+    assert.equal(spResp.status, 200);
+    const spList = await spResp.json();
+    assert.deepEqual(spList, [
+      {
+        name: "ArchWiki",
+        url: "https://wiki.arch.example.org/index.php?search=%s",
+        isSafe: 1,
+      },
+    ]);
+    assert.equal(siteHits, hitsAfterFirst);
+
+    // discover=0 opts out
+    const spNoDiscover = await handler(
+      new Request("https://searchlite.test/api/v1/search-providers?key=ArchWiki&discover=0", {
+        headers: { "x-server-password": "pw-discover" },
+      }),
+      {},
+    );
+    assert.deepEqual(await spNoDiscover.json(), []);
   });
 });

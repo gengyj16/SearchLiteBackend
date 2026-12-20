@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: SearchLite Companion Backend API
-  version: 1.0.0
+  version: 1.1.0
   description: >
     Self-hostable open-source companion backend for SearchLite (搜索 Lite) Android client.
     Provides clean /api/v1 REST endpoints, a web submission form at /submit,
@@ -30,7 +30,7 @@ paths:
                 properties:
                   status: { type: string, example: ok }
                   service: { type: string, example: searchlite-backend }
-                  version: { type: string, example: 1.0.0 }
+                  version: { type: string, example: 1.1.0 }
         "401":
           $ref: "#/components/responses/ServerPasswordUnauthorized"
 
@@ -49,6 +49,10 @@ paths:
         - name: limit
           in: query
           schema: { type: integer, default: 20, maximum: 100 }
+        - name: discover
+          in: query
+          schema: { type: string, enum: ["0", "1"], default: "1" }
+          description: Set to 0 to disable live site-search auto-discovery fallback
       responses:
         "200":
           description: Matching approved search providers
@@ -88,6 +92,57 @@ paths:
           description: Duplicate provider
         "429":
           description: Rate limit exceeded
+
+  /api/v1/search-providers/discover:
+    get:
+      summary: Auto-discover native site search for a domain, URL, or website keyword
+      description: >
+        Automatically discovers native site-search URL templates via OpenSearch,
+        Schema.org SearchAction (JSON-LD), HTML search forms, and Wikidata official-site lookup,
+        with SSRF protection and 24h positive / 10m negative caching.
+      security:
+        - {}
+        - ServerPasswordHeader: []
+        - BearerAuth: []
+      parameters:
+        - name: key
+          in: query
+          schema: { type: string }
+          description: Website domain, URL, or brand keyword (alias: q)
+        - name: q
+          in: query
+          schema: { type: string }
+          description: Alias for key
+      responses:
+        "200":
+          description: Discovery result (may have empty providers array if not found)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [query, cached, providers]
+                properties:
+                  query: { type: string }
+                  cached: { type: boolean }
+                  providers:
+                    type: array
+                    items:
+                      type: object
+                      required: [name, url, isSafe, source]
+                      properties:
+                        name: { type: string }
+                        url: { type: string }
+                        isSafe: { type: integer, enum: [0, 1] }
+                        source: { type: string, enum: [opensearch, jsonld, form] }
+                        siteUrl: { type: string }
+        "400":
+          description: Missing or invalid key
+        "401":
+          $ref: "#/components/responses/ServerPasswordUnauthorized"
+        "429":
+          description: Rate limit exceeded
+        "503":
+          description: Auto-discovery disabled (AUTO_DISCOVER=false)
 
   /submit:
     get:
@@ -233,6 +288,10 @@ paths:
         - name: limit
           in: query
           schema: { type: integer, default: 20, maximum: 100 }
+        - name: discover
+          in: query
+          schema: { type: string, enum: ["0", "1"], default: "1" }
+          description: Set to 0 to disable live site-search auto-discovery fallback
       responses:
         "200":
           description: Matching cities ordered by relevance (exact match first)

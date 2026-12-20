@@ -16,6 +16,7 @@ import (
 	"unicode/utf8"
 
 	"searchlite-backend/internal/config"
+	"searchlite-backend/internal/discover"
 	"searchlite-backend/internal/model"
 	"searchlite-backend/internal/store"
 	"searchlite-backend/internal/weather"
@@ -23,21 +24,42 @@ import (
 
 // Server wires HTTP routes for SearchLite companion endpoints.
 type Server struct {
-	cfg     config.Config
-	store   store.Store
-	weather *weather.Service
-	limiter *RateLimiter
-	mux     *http.ServeMux
+	cfg             config.Config
+	store           store.Store
+	weather         *weather.Service
+	discover        *discover.Service
+	limiter         *RateLimiter
+	discoverLimiter *RateLimiter
+	mux             *http.ServeMux
 }
 
 // NewServer constructs a configured HTTP handler implementing all REST API & web endpoints.
 func NewServer(cfg config.Config, st store.Store, weatherSvc *weather.Service) *Server {
+	var discSvc *discover.Service
+	if cfg.AutoDiscover {
+		discSvc = discover.NewService(discover.Options{
+			Timeout:        cfg.DiscoverTimeout,
+			CacheTTL:       cfg.DiscoverCacheTTL,
+			WikidataAPIURL: cfg.WikidataAPIURL,
+		})
+	}
+	return NewServerWithDiscover(cfg, st, weatherSvc, discSvc)
+}
+
+// NewServerWithDiscover constructs an HTTP server with an explicit discovery service (used in tests & custom wiring).
+func NewServerWithDiscover(cfg config.Config, st store.Store, weatherSvc *weather.Service, discSvc *discover.Service) *Server {
+	discoverLimit := cfg.DiscoverRateLimitPerMin
+	if discoverLimit <= 0 {
+		discoverLimit = config.DefaultDiscoverRateLimitPerMin
+	}
 	s := &Server{
-		cfg:     cfg,
-		store:   st,
-		weather: weatherSvc,
-		limiter: NewRateLimiter(cfg.SubmitRateLimitPerMin, time.Minute),
-		mux:     http.NewServeMux(),
+		cfg:             cfg,
+		store:           st,
+		weather:         weatherSvc,
+		discover:        discSvc,
+		limiter:         NewRateLimiter(cfg.SubmitRateLimitPerMin, time.Minute),
+		discoverLimiter: NewRateLimiter(discoverLimit, time.Minute),
+		mux:             http.NewServeMux(),
 	}
 	s.registerRoutes()
 	return s
@@ -46,8 +68,9 @@ func NewServer(cfg config.Config, st store.Store, weatherSvc *weather.Service) *
 func (s *Server) registerRoutes() {
 	s.mux.HandleFunc("GET /healthz", s.requireServerPassword(s.handleHealth))
 
-	// Search provider directory
+	// Search provider directory & live site-search auto-discovery
 	s.mux.HandleFunc("GET /api/v1/search-providers", s.requireServerPassword(s.handleSearchProviders))
+	s.mux.HandleFunc("GET /api/v1/search-providers/discover", s.requireServerPassword(s.handleDiscoverProviders))
 	s.mux.HandleFunc("POST /api/v1/search-providers", s.requireServerPassword(s.handleSubmitProvider))
 
 	// Web submission form (stays public 200 OK; renders password input when protected)
@@ -88,6 +111,8 @@ func (s *Server) handleHealth(w http.ResponseWriter, _ *http.Request) {
 func (s *Server) handleSearchProviders(w http.ResponseWriter, r *http.Request) {
 	key := r.URL.Query().Get("key")
 	limit := parseLimit(r.URL.Query().Get("limit"), 20, 100)
+	discoverParam := strings.ToLower(strings.TrimSpace(r.URL.Query().Get("discover")))
+	discoverAllowed := discoverParam != "0" && discoverParam != "false"
 
 	records, err := s.store.SearchProviders(r.Context(), key, limit)
 	if err != nil {
@@ -95,11 +120,83 @@ func (s *Server) handleSearchProviders(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	out := make([]model.CustomerSearchProvider, len(records))
-	for i, rec := range records {
-		out[i] = rec.ToPublic()
+	out := make([]model.CustomerSearchProvider, 0, len(records))
+	seenURLs := make(map[string]struct{}, len(records))
+	for _, rec := range records {
+		pub := rec.ToPublic()
+		out = append(out, pub)
+		seenURLs[strings.ToLower(pub.URL)] = struct{}{}
 	}
+
+	trimmedKey := strings.TrimSpace(key)
+	if discoverAllowed && s.cfg.AutoDiscover && s.discover != nil && utf8.RuneCountInString(trimmedKey) >= 2 && len(out) < limit {
+		domainHost, _, isDomain := discover.ExtractDomainCandidate(trimmedKey)
+		shouldDiscover := false
+		if isDomain {
+			if !hasMatchingHost(out, domainHost) {
+				shouldDiscover = true
+			}
+		} else if len(out) == 0 {
+			shouldDiscover = true
+		}
+
+		if shouldDiscover && s.discoverLimiter.Allow(clientIP(r)) {
+			disc := s.discover.Discover(r.Context(), trimmedKey)
+			for _, p := range disc.Providers {
+				if len(out) >= limit {
+					break
+				}
+				k := strings.ToLower(p.URL)
+				if _, dup := seenURLs[k]; dup {
+					continue
+				}
+				seenURLs[k] = struct{}{}
+				out = append(out, p.ToPublic())
+			}
+		}
+	}
+
 	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) handleDiscoverProviders(w http.ResponseWriter, r *http.Request) {
+	if !s.cfg.AutoDiscover || s.discover == nil {
+		writeError(w, http.StatusServiceUnavailable, "site search auto-discovery is disabled")
+		return
+	}
+	key := strings.TrimSpace(r.URL.Query().Get("key"))
+	if key == "" {
+		key = strings.TrimSpace(r.URL.Query().Get("q"))
+	}
+	if key == "" {
+		writeError(w, http.StatusBadRequest, "key is required")
+		return
+	}
+	if utf8.RuneCountInString(key) > 128 {
+		writeError(w, http.StatusBadRequest, "key must be at most 128 characters")
+		return
+	}
+	if !s.discoverLimiter.Allow(clientIP(r)) {
+		writeError(w, http.StatusTooManyRequests, "rate limit exceeded, please try again later")
+		return
+	}
+	res := s.discover.Discover(r.Context(), key)
+	writeJSON(w, http.StatusOK, res)
+}
+
+func hasMatchingHost(providers []model.CustomerSearchProvider, targetHost string) bool {
+	normTarget := strings.TrimPrefix(strings.ToLower(targetHost), "www.")
+	for _, p := range providers {
+		u, err := url.Parse(strings.ReplaceAll(p.URL, "%s", "q"))
+		if err != nil {
+			continue
+		}
+		h := strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.")
+		if h == normTarget || strings.HasSuffix(h, "."+normTarget) {
+			return true
+		}
+	}
+	return false
 }
 
 func (s *Server) handleSubmitPage(w http.ResponseWriter, r *http.Request) {

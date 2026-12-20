@@ -1,19 +1,24 @@
 export const SERVICE_NAME = "searchlite-backend";
-export const SERVICE_VERSION = "1.0.0";
+export const SERVICE_VERSION = "1.1.0";
 
 export const DEFAULTS = {
   autoApprove: true,
+  autoDiscover: true,
   serverPassword: "",
   adminToken: "",
   weatherCacheTTLMs: 30 * 60 * 1000,
   // 4.5s per-upstream timeout on serverless so primary + fallback
   // comfortably complete within Netlify Functions' 10s synchronous execution limit.
   weatherUpstreamTimeoutMs: 4500,
+  discoverCacheTTLMs: 24 * 60 * 60 * 1000,
+  discoverTimeoutMs: 3000,
+  discoverRateLimitPerMin: 30,
+  wikidataApiURL: "https://www.wikidata.org/w/api.php",
   openMeteoURL: "https://api.open-meteo.com/v1/forecast",
   openMeteoAQURL: "https://air-quality-api.open-meteo.com/v1/air-quality",
   metNorwayURL: "https://api.met.no/weatherapi/locationforecast/2.0/compact",
   weatherUserAgent:
-    "SearchLiteBackend/1.0 (+https://github.com/gengyj16/SearchLiteBackend)",
+    "SearchLiteBackend/1.1 (+https://github.com/gengyj16/SearchLiteBackend)",
   submitRateLimitPerMin: 10,
 };
 
@@ -85,6 +90,7 @@ function envString(env, key, fallback) {
 export function loadConfig(env = process.env) {
   return {
     autoApprove: parseBool(env?.AUTO_APPROVE, DEFAULTS.autoApprove),
+    autoDiscover: parseBool(env?.AUTO_DISCOVER, DEFAULTS.autoDiscover),
     serverPassword: envString(env, "SERVER_PASSWORD", DEFAULTS.serverPassword),
     adminToken: envString(env, "ADMIN_TOKEN", DEFAULTS.adminToken),
     weatherCacheTTLMs:
@@ -92,6 +98,19 @@ export function loadConfig(env = process.env) {
     weatherUpstreamTimeoutMs:
       parseDurationMs(env?.WEATHER_UPSTREAM_TIMEOUT) ??
       DEFAULTS.weatherUpstreamTimeoutMs,
+    discoverCacheTTLMs:
+      parseDurationMs(env?.DISCOVER_CACHE_TTL) ?? DEFAULTS.discoverCacheTTLMs,
+    discoverTimeoutMs:
+      parseDurationMs(env?.DISCOVER_TIMEOUT) ?? DEFAULTS.discoverTimeoutMs,
+    discoverRateLimitPerMin: parsePositiveInt(
+      env?.DISCOVER_RATE_LIMIT_PER_MIN,
+      DEFAULTS.discoverRateLimitPerMin,
+    ),
+    wikidataApiURL: envString(
+      env,
+      "WIKIDATA_API_URL",
+      DEFAULTS.wikidataApiURL,
+    ),
     openMeteoURL: envString(env, "OPEN_METEO_URL", DEFAULTS.openMeteoURL),
     openMeteoAQURL: envString(
       env,

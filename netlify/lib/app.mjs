@@ -1,5 +1,9 @@
 import { createHash, timingSafeEqual } from "node:crypto";
 import { loadConfig, SERVICE_NAME, SERVICE_VERSION } from "./config.mjs";
+import {
+  extractDomainCandidate,
+  SiteDiscoveryService,
+} from "./discover.mjs";
 import { clientIP, RateLimiter } from "./ratelimit.mjs";
 import {
   DuplicateError,
@@ -195,6 +199,23 @@ async function decodeSubmitInput(req) {
   };
 }
 
+function hasMatchingHost(providers, targetHost) {
+  const normTarget = String(targetHost ?? "").toLowerCase().replace(/^www\./, "");
+  for (const p of providers) {
+    try {
+      const h = new URL(String(p.url ?? "").replaceAll("%s", "q")).hostname
+        .toLowerCase()
+        .replace(/^www\./, "");
+      if (h === normTarget || h.endsWith(`.${normTarget}`)) {
+        return true;
+      }
+    } catch {
+      // ignore invalid url
+    }
+  }
+  return false;
+}
+
 export function createHandler(options = {}) {
   const cfg = { ...loadConfig(options.env), ...(options.config ?? {}) };
   const now = options.now ?? (() => Date.now());
@@ -212,8 +233,25 @@ export function createHandler(options = {}) {
       fetchImpl: options.fetchImpl ?? globalThis.fetch,
       now,
     });
+  const discover =
+    options.discover !== undefined
+      ? options.discover
+      : cfg.autoDiscover
+        ? new SiteDiscoveryService({
+            cacheKV: options.discoverKV,
+            fetchImpl: options.fetchImpl ?? globalThis.fetch,
+            timeoutMs: cfg.discoverTimeoutMs,
+            cacheTTLMs: cfg.discoverCacheTTLMs,
+            wikidataApiURL: cfg.wikidataApiURL,
+            allowPrivateHosts: Boolean(options.allowPrivateHosts),
+            now,
+          })
+        : null;
   const limiter =
     options.limiter ?? new RateLimiter(cfg.submitRateLimitPerMin, 60_000, now);
+  const discoverLimiter =
+    options.discoverLimiter ??
+    new RateLimiter(cfg.discoverRateLimitPerMin, 60_000, now);
 
   const protectedHeaders = cfg.serverPassword
     ? { "cache-control": "private, no-store" }
@@ -295,6 +333,35 @@ export function createHandler(options = {}) {
         return htmlResponse(html, 200);
       }
 
+      // GET /api/v1/search-providers/discover
+      if (pathname === "/api/v1/search-providers/discover") {
+        if (method !== "GET") return errorResponse(405, "method not allowed");
+        const pwErr = checkServerPassword(req, method);
+        if (pwErr) return pwErr;
+        if (!cfg.autoDiscover || !discover) {
+          return errorResponse(503, "site search auto-discovery is disabled");
+        }
+        const key = (
+          url.searchParams.get("key") ??
+          url.searchParams.get("q") ??
+          ""
+        ).trim();
+        if (!key) {
+          return errorResponse(400, "key is required");
+        }
+        if ([...key].length > 128) {
+          return errorResponse(400, "key must be at most 128 characters");
+        }
+        if (!discoverLimiter.allow(clientIP(req, context))) {
+          return errorResponse(
+            429,
+            "rate limit exceeded, please try again later",
+          );
+        }
+        const result = await discover.discover(key);
+        return jsonResponse(result, 200, protectedHeaders);
+      }
+
       // GET/POST /api/v1/search-providers
       if (pathname === "/api/v1/search-providers") {
         if (method === "GET") {
@@ -302,8 +369,50 @@ export function createHandler(options = {}) {
           if (pwErr) return pwErr;
           const key = url.searchParams.get("key") ?? "";
           const limit = parseLimit(url.searchParams.get("limit"), 20, 100);
+          const discoverParam = (url.searchParams.get("discover") ?? "")
+            .trim()
+            .toLowerCase();
+          const discoverAllowed =
+            discoverParam !== "0" && discoverParam !== "false";
+
           const records = await store.searchProviders(key, limit);
-          return jsonResponse(records.map(toPublicProvider), 200, protectedHeaders);
+          const out = records.map(toPublicProvider);
+          const seenUrls = new Set(out.map((p) => p.url.toLowerCase()));
+
+          const trimmedKey = key.trim();
+          if (
+            discoverAllowed &&
+            cfg.autoDiscover &&
+            discover &&
+            [...trimmedKey].length >= 2 &&
+            out.length < limit
+          ) {
+            const domain = extractDomainCandidate(trimmedKey);
+            let shouldDiscover = false;
+            if (domain) {
+              if (!hasMatchingHost(out, domain.host)) {
+                shouldDiscover = true;
+              }
+            } else if (out.length === 0) {
+              shouldDiscover = true;
+            }
+
+            if (
+              shouldDiscover &&
+              discoverLimiter.allow(clientIP(req, context))
+            ) {
+              const disc = await discover.discover(trimmedKey);
+              for (const p of disc.providers ?? []) {
+                if (out.length >= limit) break;
+                const k = String(p.url ?? "").toLowerCase();
+                if (!k || seenUrls.has(k)) continue;
+                seenUrls.add(k);
+                out.push(toPublicProvider(p));
+              }
+            }
+          }
+
+          return jsonResponse(out, 200, protectedHeaders);
         }
 
         if (method === "POST") {

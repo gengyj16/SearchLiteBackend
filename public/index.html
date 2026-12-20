@@ -86,7 +86,8 @@
     </div>
     <ul>
       <li><span>健康检查</span><a href="/healthz"><code>GET /healthz</code></a></li>
-      <li><span>搜索引擎联想</span><a href="/api/v1/search-providers?key=%E7%9F%A5%E4%B9%8E"><code>GET /api/v1/search-providers?key=知乎</code></a></li>
+      <li><span>搜索引擎联想（支持未收录网站自动探测）</span><a href="/api/v1/search-providers?key=%E7%9F%A5%E4%B9%8E"><code>GET /api/v1/search-providers?key=知乎</code></a></li>
+      <li><span>网站站内搜索自动探测</span><a href="/api/v1/search-providers/discover?key=archlinux.org"><code>GET /api/v1/search-providers/discover?key=archlinux.org</code></a></li>
       <li><span>城市查询</span><a href="/api/v1/cities?key=%E5%8C%97%E4%BA%AC"><code>GET /api/v1/cities?key=北京</code></a></li>
       <li><span>天气查询</span><a href="/api/v1/weather?key=%E5%8C%97%E4%BA%AC"><code>GET /api/v1/weather?key=北京</code></a></li>
       <li><span>提交自定义搜索引擎</span><a href="/submit"><code>GET /submit</code></a></li>

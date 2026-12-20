@@ -19,9 +19,14 @@ type Config struct {
 	OpenMeteoURL           string
 	OpenMeteoAQURL         string
 	MetNorwayURL           string
-	WeatherUserAgent       string
-	SubmitRateLimitPerMin  int
-	Version                string
+	WeatherUserAgent         string
+	SubmitRateLimitPerMin    int
+	AutoDiscover             bool
+	DiscoverCacheTTL         time.Duration
+	DiscoverTimeout          time.Duration
+	DiscoverRateLimitPerMin  int
+	WikidataAPIURL           string
+	Version                  string
 }
 
 const (
@@ -32,9 +37,13 @@ const (
 	DefaultOpenMeteoURL           = "https://api.open-meteo.com/v1/forecast"
 	DefaultOpenMeteoAQURL         = "https://air-quality-api.open-meteo.com/v1/air-quality"
 	DefaultMetNorwayURL           = "https://api.met.no/weatherapi/locationforecast/2.0/compact"
-	DefaultWeatherUserAgent       = "SearchLiteBackend/1.0 (+https://github.com/gengyj16/SearchLiteBackend)"
+	DefaultWeatherUserAgent       = "SearchLiteBackend/1.1 (+https://github.com/gengyj16/SearchLiteBackend)"
 	DefaultSubmitRateLimitPerMin  = 10
-	ServiceVersion                = "1.0.0"
+	DefaultDiscoverCacheTTL       = 24 * time.Hour
+	DefaultDiscoverTimeout        = 3 * time.Second
+	DefaultDiscoverRateLimitPerMin = 30
+	DefaultWikidataAPIURL         = "https://www.wikidata.org/w/api.php"
+	ServiceVersion                = "1.1.0"
 )
 
 // Load reads configuration from environment variables with safe defaults.
@@ -50,9 +59,14 @@ func Load() Config {
 		OpenMeteoURL:           envString("OPEN_METEO_URL", DefaultOpenMeteoURL),
 		OpenMeteoAQURL:         envString("OPEN_METEO_AQ_URL", DefaultOpenMeteoAQURL),
 		MetNorwayURL:           envString("MET_NORWAY_URL", DefaultMetNorwayURL),
-		WeatherUserAgent:       envString("WEATHER_USER_AGENT", DefaultWeatherUserAgent),
-		SubmitRateLimitPerMin:  envInt("SUBMIT_RATE_LIMIT_PER_MIN", DefaultSubmitRateLimitPerMin),
-		Version:                ServiceVersion,
+		WeatherUserAgent:        envString("WEATHER_USER_AGENT", DefaultWeatherUserAgent),
+		SubmitRateLimitPerMin:   envInt("SUBMIT_RATE_LIMIT_PER_MIN", DefaultSubmitRateLimitPerMin),
+		AutoDiscover:            envBool("AUTO_DISCOVER", true),
+		DiscoverCacheTTL:        envDuration("DISCOVER_CACHE_TTL", DefaultDiscoverCacheTTL),
+		DiscoverTimeout:         envDuration("DISCOVER_TIMEOUT", DefaultDiscoverTimeout),
+		DiscoverRateLimitPerMin: envInt("DISCOVER_RATE_LIMIT_PER_MIN", DefaultDiscoverRateLimitPerMin),
+		WikidataAPIURL:          envString("WIKIDATA_API_URL", DefaultWikidataAPIURL),
+		Version:                 ServiceVersion,
 	}
 }
 

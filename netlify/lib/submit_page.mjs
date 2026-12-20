@@ -106,6 +106,19 @@ export function renderSubmitPage({
     }
     button:hover { background: var(--accent-hover); }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .discover-row { display: flex; gap: 8px; align-items: stretch; }
+    .discover-row input { flex: 1; }
+    .btn-secondary {
+      margin-top: 0;
+      width: auto;
+      white-space: nowrap;
+      padding: 10px 14px;
+      font-size: 14px;
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--bg); }
     .msg {
       display: none;
       margin-top: 16px;
@@ -124,6 +137,13 @@ export function renderSubmitPage({
       将自定义搜索引擎分享到自托管的搜索 Lite 引擎库。${approvalNote}
     </p>
     <form id="submit-form" method="post" action="/api/v1/search-providers">
+      <label for="discover-input">自动探测站内搜索（可选）</label>
+      <div class="discover-row">
+        <input id="discover-input" type="text" maxlength="128" placeholder="输入网站域名或名称，如 archlinux.org / GitLab" />
+        <button id="discover-btn" type="button" class="btn-secondary">探测</button>
+      </div>
+      <div class="hint">自动解析网站 OpenSearch / Schema.org SearchAction / 搜索表单并填充下方字段。</div>
+
       <label for="name">引擎名称</label>
       <input id="name" name="name" type="text" required maxlength="64" placeholder="例如：知乎" value="${escapedName}" />
 
@@ -142,12 +162,69 @@ export function renderSubmitPage({
     (function () {
       var form = document.getElementById('submit-form');
       var btn = document.getElementById('submit-btn');
+      var discoverBtn = document.getElementById('discover-btn');
+      var discoverInput = document.getElementById('discover-input');
       var statusEl = document.getElementById('status');
       var passwordInput = document.getElementById('server-password');
 
       function show(ok, text) {
         statusEl.className = 'msg ' + (ok ? 'ok' : 'err');
         statusEl.textContent = text;
+      }
+
+      if (discoverBtn && discoverInput) {
+        discoverBtn.addEventListener('click', function () {
+          var q = discoverInput.value.trim();
+          if (!q) {
+            show(false, '请输入要探测的网站域名或关键词');
+            discoverInput.focus();
+            return;
+          }
+          var headers = { 'Accept': 'application/json' };
+          if (passwordInput) {
+            var pw = passwordInput.value.trim();
+            if (!pw) {
+              show(false, '请先填写访问密码');
+              passwordInput.focus();
+              return;
+            }
+            headers['X-Server-Password'] = pw;
+          }
+          discoverBtn.disabled = true;
+          show(true, '正在自动探测站内搜索...');
+          fetch('/api/v1/search-providers/discover?key=' + encodeURIComponent(q), { headers: headers })
+            .then(function (resp) {
+              return resp.json().catch(function () { return {}; }).then(function (data) {
+                return { ok: resp.ok, status: resp.status, data: data };
+              });
+            })
+            .then(function (res) {
+              if (res.status === 401) {
+                show(false, '访问密码错误或未填写');
+                if (passwordInput) passwordInput.focus();
+                return;
+              }
+              if (!res.ok) {
+                show(false, (res.data && res.data.error) ? ('探测失败：' + res.data.error) : ('探测失败 (HTTP ' + res.status + ')'));
+                return;
+              }
+              var list = (res.data && res.data.providers) || [];
+              if (list.length === 0) {
+                show(false, '未自动探测到该站点的站内搜索模板，请手动填写。');
+                return;
+              }
+              var first = list[0];
+              if (first.name) document.getElementById('name').value = first.name;
+              if (first.url) document.getElementById('url').value = first.url;
+              show(true, '已自动探测到站内搜索（方式：' + (first.source || 'auto') + '），确认无误后点击提交。');
+            })
+            .catch(function (err) {
+              show(false, '网络错误：' + err.message);
+            })
+            .finally(function () {
+              discoverBtn.disabled = false;
+            });
+        });
       }
 
       form.addEventListener('submit', function (e) {

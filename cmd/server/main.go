@@ -54,8 +54,8 @@ func main() {
 
 	errCh := make(chan error, 1)
 	go func() {
-		log.Printf("searchlite-backend v%s listening on %s (db=%s, autoApprove=%v, adminEnabled=%v, passwordProtected=%v)",
-			cfg.Version, cfg.Addr, cfg.DBPath, cfg.AutoApprove, cfg.AdminToken != "", cfg.ServerPassword != "")
+		log.Printf("searchlite-backend v%s listening on %s (db=%s, autoApprove=%v, autoDiscover=%v, adminEnabled=%v, passwordProtected=%v)",
+			cfg.Version, cfg.Addr, cfg.DBPath, cfg.AutoApprove, cfg.AutoDiscover, cfg.AdminToken != "", cfg.ServerPassword != "")
 		if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
 			errCh <- err
 		}

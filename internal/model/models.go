@@ -36,6 +36,31 @@ func (r SearchProviderRecord) ToPublic() CustomerSearchProvider {
 	}
 }
 
+// DiscoveredSearchProvider represents an auto-discovered native site-search template.
+type DiscoveredSearchProvider struct {
+	Name    string `json:"name"`
+	URL     string `json:"url"`
+	IsSafe  int    `json:"isSafe"`
+	Source  string `json:"source"`
+	SiteURL string `json:"siteUrl,omitempty"`
+}
+
+// ToPublic converts a discovered provider into the exact Android client JSON object.
+func (d DiscoveredSearchProvider) ToPublic() CustomerSearchProvider {
+	return CustomerSearchProvider{
+		Name:   d.Name,
+		URL:    d.URL,
+		IsSafe: d.IsSafe,
+	}
+}
+
+// DiscoverResponse is returned by GET /api/v1/search-providers/discover.
+type DiscoverResponse struct {
+	Query     string                     `json:"query"`
+	Cached    bool                       `json:"cached"`
+	Providers []DiscoveredSearchProvider `json:"providers"`
+}
+
 // CityV2 matches com.orekie.search.model.CityV2 in SearchLite Android.
 // Note: EditCityDialog calls value.getId().replace("CN", "") to obtain the 9-digit weather ID.
 type CityV2 struct {

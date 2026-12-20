@@ -8,9 +8,10 @@
 
 ## 功能特性
 
-- **搜索引擎联想与自定义收录**
+- **搜索引擎联想、自动探测与自定义收录**
   - 内置精选 **51 个** 主流安全 HTTPS 搜索引擎（覆盖通用搜索、百科学术、开发开源、视频社区、音乐、购物、词典翻译、地图与应用商店，支持中文名、拼音、首字母、别名与 URL 模糊匹配）。
-  - 提供规范 REST 接口 `GET/POST /api/v1/search-providers` 与响应式提交页面 `GET /submit`（标准 UTF-8 查询参数）。
+  - **浏览器级站内搜索自动发现（零手工维护）**：当用户在客户端输入未收录的网站域名/网址（如 `archlinux.org`、`rubygems.org`）或网站关键词（如 `Arch Linux`、`GitLab`）时，后端自动通过 **Wikidata 官方站点解析 + OpenSearch XML + Schema.org SearchAction (JSON-LD) + HTML 搜索表单提取** 实时发现原生 `%s` 站内搜索模板，直接无缝返回给 `GET /api/v1/search-providers` 联想列表（也可通过 `GET /api/v1/search-providers/discover?key=...` 或 `/submit` 网页「探测」按钮调用）。内置 SSRF 防护、超时与体积限制、24h 正缓存 / 10m 负缓存及每 IP 限流。
+  - 提供规范 REST 接口 `GET/POST /api/v1/search-providers`、`GET /api/v1/search-providers/discover` 与响应式提交页面 `GET /submit`（标准 UTF-8 查询参数）。
   - 支持 `AUTO_APPROVE` 开关（个人自托管默认开启，提交即生效）及 `ADMIN_TOKEN` 审核管理接口，内置每 IP 限流、防重与 URL 安全校验。
 - **中国城市检索**
   - 内置 423 个中国城市数据（直辖市及主要区、全部地级市、港澳台主要城市与自治州别名，含 9 位中国天气网城市 ID、拼音、首字母与经纬度）。
@@ -121,6 +122,11 @@ netlify deploy --prod --dir public
 | `MET_NORWAY_URL` | `https://api.met.no/weatherapi/locationforecast/2.0/compact` | 备用天气预报上游地址（HTTPS） |
 | `WEATHER_USER_AGENT` | `SearchLiteBackend/1.0 (+https://github.com/gengyj16/SearchLiteBackend)` | 请求气象上游时携带的 `User-Agent` |
 | `SUBMIT_RATE_LIMIT_PER_MIN` | `10` | 每 IP 每分钟公开提交上限（鉴权通过后计次） |
+| `AUTO_DISCOVER` | `true` | 是否启用未收录网站的站内搜索自动发现 |
+| `DISCOVER_CACHE_TTL` | `24h` | 站内搜索自动发现结果缓存有效期（未命中缓存 10 分钟） |
+| `DISCOVER_TIMEOUT` | `3s` | 单次自动探测 HTTP 请求超时时间 |
+| `DISCOVER_RATE_LIMIT_PER_MIN` | `30` | 每 IP 每分钟自动探测上限 |
+| `WIKIDATA_API_URL` | `https://www.wikidata.org/w/api.php` | 关键词反查网站官方地址使用的 Wikidata API |
 
 ---
 
@@ -131,7 +137,8 @@ netlify deploy --prod --dir public
 | 方法 | 路径 | 说明 |
 |---|---|---|
 | `GET` / `HEAD` | `/healthz` | 健康检查（若开启 `SERVER_PASSWORD` 同步校验密码） |
-| `GET` | `/api/v1/search-providers?key={q}` | 搜索引擎联想 |
+| `GET` | `/api/v1/search-providers?key={q}` | 搜索引擎联想（未命中时自动触发站内搜索发现，`discover=0` 可关闭） |
+| `GET` | `/api/v1/search-providers/discover?key={q}` | 站内搜索自动探测（支持域名、URL 或网站关键词，返回发现来源与模板） |
 | `POST` | `/api/v1/search-providers` | 提交自定义搜索引擎（支持 JSON 与表单） |
 | `GET` | `/submit?name={n}&url={u}` | 搜索引擎提交网页（标准 UTF-8 参数） |
 | `GET` | `/api/v1/cities?key={q}` | 城市查询（返回 `[{"id":"CN101010100","name":"北京"}]`） |

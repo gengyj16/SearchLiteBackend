@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"searchlite-backend/internal/config"
+	"searchlite-backend/internal/discover"
 	"searchlite-backend/internal/model"
 	"searchlite-backend/internal/store"
 	"searchlite-backend/internal/weather"
@@ -102,18 +103,20 @@ func setupTestEnv(t *testing.T, modifyCfg func(*config.Config)) *testEnv {
 	t.Cleanup(env.metSrv.Close)
 
 	cfg := config.Config{
-		Addr:                   ":0",
-		DBPath:                 ":memory:",
-		AutoApprove:            true,
-		AdminToken:             "secret-admin-token",
-		WeatherCacheTTL:        30 * time.Minute,
-		WeatherUpstreamTimeout: 3 * time.Second,
-		OpenMeteoURL:           env.meteoSrv.URL,
-		OpenMeteoAQURL:         env.aqSrv.URL,
-		MetNorwayURL:           env.metSrv.URL,
-		WeatherUserAgent:       config.DefaultWeatherUserAgent,
-		SubmitRateLimitPerMin:  10,
-		Version:                config.ServiceVersion,
+		Addr:                    ":0",
+		DBPath:                  ":memory:",
+		AutoApprove:             true,
+		AutoDiscover:            false,
+		AdminToken:              "secret-admin-token",
+		WeatherCacheTTL:         30 * time.Minute,
+		WeatherUpstreamTimeout:  3 * time.Second,
+		OpenMeteoURL:            env.meteoSrv.URL,
+		OpenMeteoAQURL:          env.aqSrv.URL,
+		MetNorwayURL:            env.metSrv.URL,
+		WeatherUserAgent:        config.DefaultWeatherUserAgent,
+		SubmitRateLimitPerMin:   10,
+		DiscoverRateLimitPerMin: 30,
+		Version:                 config.ServiceVersion,
 	}
 	if modifyCfg != nil {
 		modifyCfg(&cfg)
@@ -145,7 +148,7 @@ func TestHealthz(t *testing.T) {
 	if err := json.Unmarshal(rec.Body.Bytes(), &resp); err != nil {
 		t.Fatalf("unmarshal healthz: %v", err)
 	}
-	if resp.Status != "ok" || resp.Service != "searchlite-backend" || resp.Version != "1.0.0" {
+	if resp.Status != "ok" || resp.Service != "searchlite-backend" || resp.Version != "1.1.0" {
 		t.Fatalf("unexpected healthz response: %+v", resp)
 	}
 }
@@ -667,5 +670,103 @@ func TestServerPasswordProtectionAndAdminIndependence(t *testing.T) {
 	env.handler.ServeHTTP(rec, req)
 	if rec.Code != http.StatusUnauthorized {
 		t.Fatalf("/healthz with ADMIN_TOKEN expected 401, got %d", rec.Code)
+	}
+}
+
+func TestSiteSearchAutoDiscoveryEndpoints(t *testing.T) {
+	siteSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/":
+			w.Header().Set("Content-Type", "text/html")
+			_, _ = w.Write([]byte(`<html><head>
+				<title>CrateIndex</title>
+				<script type="application/ld+json">{"@type":"WebSite","name":"CrateIndex","potentialAction":{"@type":"SearchAction","target":"` + "http://" + r.Host + `/search?q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+			</head><body></body></html>`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer siteSrv.Close()
+
+	wikidataSrv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Query().Get("action") == "wbsearchentities" {
+			_, _ = w.Write([]byte(`{"search":[{"id":"Q4242"}]}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"entities":{"Q4242":{"labels":{"en":{"value":"CrateIndex"}},"claims":{"P856":[{"mainsnak":{"datavalue":{"value":"` + siteSrv.URL + `"}}}]}}}}`))
+	}))
+	defer wikidataSrv.Close()
+
+	st, err := store.NewSQLite(":memory:")
+	if err != nil {
+		t.Fatalf("NewSQLite failed: %v", err)
+	}
+	defer st.Close()
+
+	cfg := config.Config{
+		AutoApprove:             true,
+		AutoDiscover:            true,
+		ServerPassword:          "disc-pass",
+		SubmitRateLimitPerMin:   10,
+		DiscoverRateLimitPerMin: 30,
+		Version:                 config.ServiceVersion,
+	}
+	discSvc := discover.NewService(discover.Options{
+		HTTPClient:        siteSrv.Client(),
+		WikidataAPIURL:    wikidataSrv.URL,
+		AllowPrivateHosts: true,
+		CacheTTL:          time.Hour,
+	})
+	srv := NewServerWithDiscover(cfg, st, nil, discSvc)
+	handler := srv.Handler()
+
+	// 1. /api/v1/search-providers/discover requires SERVER_PASSWORD when set
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodGet, "/api/v1/search-providers/discover?key=CrateIndex", nil)
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("expected 401 without password, got %d", rec.Code)
+	}
+
+	// 2. Authorized /discover returns structured JSON-LD discovery result
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodGet, "/api/v1/search-providers/discover?key=CrateIndex", nil)
+	req.Header.Set("X-Server-Password", "disc-pass")
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d (%s)", rec.Code, rec.Body.String())
+	}
+	var discResp model.DiscoverResponse
+	if err := json.Unmarshal(rec.Body.Bytes(), &discResp); err != nil {
+		t.Fatalf("unmarshal discover response: %v", err)
+	}
+	if len(discResp.Providers) != 1 || discResp.Providers[0].Name != "CrateIndex" || discResp.Providers[0].Source != "jsonld" || !strings.HasSuffix(discResp.Providers[0].URL, "/search?q=%s") {
+		t.Fatalf("unexpected discover response: %+v", discResp)
+	}
+
+	// 3. Seamless auto-discovery inside GET /api/v1/search-providers?key=CrateIndex returns Android CustomerSearchProvider[]
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodGet, "/api/v1/search-providers?key=CrateIndex", nil)
+	req.Header.Set("X-Server-Password", "disc-pass")
+	handler.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d", rec.Code)
+	}
+	var list []model.CustomerSearchProvider
+	if err := json.Unmarshal(rec.Body.Bytes(), &list); err != nil {
+		t.Fatalf("unmarshal CustomerSearchProvider[]: %v", err)
+	}
+	if len(list) != 1 || list[0].Name != "CrateIndex" || !strings.HasSuffix(list[0].URL, "/search?q=%s") {
+		t.Fatalf("expected seamless auto-discovered provider, got %+v", list)
+	}
+
+	// 4. discover=0 opts out of live auto-discovery
+	rec = httptest.NewRecorder()
+	req = httptest.NewRequest(http.MethodGet, "/api/v1/search-providers?key=CrateIndex&discover=0", nil)
+	req.Header.Set("X-Server-Password", "disc-pass")
+	handler.ServeHTTP(rec, req)
+	if strings.TrimSpace(rec.Body.String()) != "[]" {
+		t.Fatalf("expected [] when discover=0, got %s", rec.Body.String())
 	}
 }
